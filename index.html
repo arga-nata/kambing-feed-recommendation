@@ -4,13 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rekomendasi Pakan Kambing</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
     <link rel="stylesheet" href="dist/output.css" />
+
     <script
       type="module"
       src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"
@@ -18,247 +21,149 @@
   </head>
 
   <body>
-    <main class="flex flex-col w-full h-fit gap-[25px] px-[25px] py-[25px]">
-      <!-- Judul -->
-      <div
-        class="flex flex-col w-full h-fit items-start gap-[5px] px-[10px] py-[10px]"
-      >
-        <h1 class="font-semibold text-[36px] text-[#2563EB]">
-          Rekomendasi Pakan Kambing
-        </h1>
-        <p class="font-normal text-[16px]">
-          Tentukan kebutuhan pakan harian berdasarkan umur, berat badan, dan
-          jenis kambing.
-        </p>
-      </div>
+    <main class="flex flex-col w-full h-fit items-center justify-center">
+      <div id="navbar"></div>
 
-      <hr class="w-full h-px border-0 bg-black/25" />
-
-      <!-- Data kambing + ilustrasi -->
       <section
-        class="flex w-full h-fit items-center justify-start gap-[20px] px-[10px] py-[10px]"
+        class="flex flex-col w-full h-fit items-center justify-center gap-[25px] px-[25px] py-[25px]"
       >
-        <!-- Card form -->
-        <div
-          class="flex flex-col max-w-[500px] w-full h-fit items-center justify-center gap-[25px] px-[25px] py-[25px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+        <header
+          class="flex flex-col w-full h-fit items-start justify-center gap-[5px] px-[10px] py-[10px]"
         >
-          <h2 class="font-semibold text-[24px]">Data Kambing</h2>
-          <hr class="w-full h-px border-0 bg-black/25" />
+          <h1 class="font-semibold text-[36px]">Rekomendasi Pakan Kambing</h1>
+          <p class="font-normal text-[16px]">
+            Tentukan kebutuhan pakan harian berdasarkan umur, berat badan, dan
+            jenis kambing.
+          </p>
+        </header>
 
-          <!-- Umur -->
-          <div class="flex flex-col w-full h-fit gap-[5px]">
-            <label for="umur" class="font-medium text-[16px]">Umur</label>
-            <div
-              class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-            >
-              <input
-                id="umur"
-                type="number"
-                placeholder="Contoh: 6"
-                class="font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
-              />
-              <span class="font-normal text-[16px]">bulan</span>
-            </div>
-          </div>
+        <hr class="w-full h-px border-0 bg-black/25" />
 
-          <!-- Berat badan -->
-          <div class="flex flex-col w-full h-fit gap-1">
-            <label for="berat" class="font-medium text-[16px]"
-              >Berat badan</label
-            >
-            <div
-              class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-            >
-              <input
-                id="berat"
-                type="number"
-                placeholder="Contoh: 40"
-                class="font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
-              />
-              <span class="font-normal text-[16px]">kg</span>
-            </div>
-          </div>
-
-          <!-- Jenis -->
-          <div class="flex flex-col w-full h-fit gap-1">
-            <label for="jenis" class="font-medium text-[16px]">Jenis</label>
-            <div
-              class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-            >
-              <select
-                id="jenis"
-                class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer"
-              >
-                <option value="">Jenis Kambing</option>
-                <option value="PE">PE</option>
-                <option value="Boerawa">Boerawa</option>
-                <option value="Jawa Randu">Jawa Randu</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Tombol -->
-          <button
-            type="button"
-            id="tombol-hitung"
-            class="flex w-full h-fit items-center justify-center px-[15px] py-[15px] rounded-[10px] bg-[#2563EB] shadow-[0_4px_4px_rgba(0,0,0,0.25)] hover:bg-[#1E40AF] cursor-pointer"
+        <section
+          class="flex w-full h-fit items-center gap-[10px] px-[10px] py-[10px]"
+        >
+          <div
+            class="flex flex-col max-w-[500px] w-full h-fit items-center justify-center gap-[25px] px-[25px] py-[25px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
           >
-            <span class="font-medium text-[20px] text-white">Hitung</span>
-          </button>
-        </div>
+            <h2 class="font-semibold text-[24px]">Data Kambing</h2>
+            <hr class="w-full h-px border-0 bg-black/25" />
 
-        <!-- Ilustrasi -->
-        <div
-          class="flex flex-col w-fit h-fit items-center gap-[10px] px-[10px] py-[10px]"
-        >
-          <img
-            id="gambar-kambing"
-            src="assets/goat.webp"
-            alt="Ilustrasi kambing"
-            class="w-[600px] h-[500px] object-contain border border-black/25 rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-          />
-          <p class="text-sm">*gambar di atas merupakan ilustrasi AI</p>
-        </div>
-      </section>
-
-      <!-- Hasil -->
-      <section>
-        <div>
-          <h2>Kebutuhan Pakan Ideal</h2>
-          <p>Takaran pakan harian untuk satu ekor kambing.</p>
-        </div>
-
-        <hr />
-
-        <div>
-          <!-- Silase -->
-          <article>
-            <h3>Silase</h3>
-            <hr />
-            <div>
-              <img src="assets/silase.webp" alt="" />
-              <p>
-                Hijauan yang difermentasi agar lebih awet sebagai pakan kambing.
-              </p>
+            <!-- Umur -->
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="umur" class="font-medium text-[16px]">Umur</label>
+              <div
+                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <input
+                  id="umur"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Contoh: 6"
+                  class="font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
+                />
+                <span class="font-normal text-[16px]">bulan</span>
+              </div>
             </div>
-            <hr />
-            <p id="hasil-silase">-</p>
-          </article>
 
-          <!-- Konsentrat -->
-          <article>
-            <h3>Konsentrat</h3>
-            <hr />
-            <div>
-              <img src="assets/konsentrat.webp" alt="" />
-              <p>
-                Pakan bernutrisi padat untuk memenuhi kebutuhan energi dan
-                protein.
-              </p>
+            <!-- Berat badan -->
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="berat" class="font-medium text-[16px]"
+                >Berat badan</label
+              >
+              <div
+                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <input
+                  id="berat"
+                  type="number"
+                  min="0.1"
+                  step="0.1"
+                  placeholder="Contoh: 40"
+                  class="font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
+                />
+                <span class="font-normal text-[16px]">kg</span>
+              </div>
             </div>
-            <hr />
-            <p id="hasil-konsentrat">-</p>
-          </article>
 
-          <!-- Hijauan segar -->
-          <article>
-            <h3>Hijauan segar</h3>
-            <hr />
-            <div>
-              <img src="assets/hijauan.webp" alt="" />
-              <p>
-                Daun, rumput, dan ranting muda yang diberikan langsung ke
-                kambing.
-              </p>
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="jenis" class="font-medium text-[16px]">Jenis</label>
+              <div
+                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <select
+                  id="jenis"
+                  class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer"
+                >
+                  <option value="">Jenis Kambing</option>
+                  <option value="PE">PE</option>
+                  <option value="Boerawa">Boerawa</option>
+                  <option value="Jawa Randu">Jawa Randu</option>
+                </select>
+              </div>
             </div>
-            <hr />
-            <p id="hasil-hijauan">-</p>
-          </article>
-        </div>
 
-        <!-- Accordion konversi -->
-        <div>
-          <div>
-            <h2>Konversi Dosis Pakan</h2>
-            <p id="subjudul-konversi">
-              Pindahkan dosis dari satu pakan ke pakan lain.
+            <div
+              class="flex w-full h-fit items-start gap-[20px] px-[10px] py-[10px]"
+            >
+              <button
+                type="button"
+                id="tombol-hitung"
+                class="flex w-full h-fit items-center justify-center gap-[10px] px-[15px] py-[15px] rounded-[10px] bg-[#111827] shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
+              >
+                <iconify-icon
+                  icon="hugeicons:calculate"
+                  class="text-[24px] text-white"
+                ></iconify-icon>
+
+                <span class="font-medium text-[16px] text-white">Hitung</span>
+              </button>
+
+              <button
+                type="button"
+                id="tombol-reset"
+                class="flex w-full h-fit items-center justify-center gap-[10px] px-[15px] py-[15px] rounded-[10px] border border-dashed border-[#111827] cursor-pointer"
+              >
+                <iconify-icon
+                  icon="bx:reset"
+                  class="text-[24px] text-[#111827]"
+                ></iconify-icon>
+                <span class="font-medium text-[16px] text-[#111827]"
+                  >Reset</span
+                >
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] px-[10px] py-[10px]"
+          >
+            <img
+              id="gambar-kambing"
+              src="assets/goat.webp"
+              alt="waduh"
+              class="w-[800px] h-[500px] object-cover rounded-[10px]"
+            />
+            <!-- idk ini perlu ga -->
+            <p class="font-normal text-[14px]">
+              *gambar di atas merupakan ilustrasi AI
             </p>
           </div>
-          <button
-            type="button"
-            id="tombol-konversi"
-            aria-label="Buka konversi dosis pakan"
-          >
-            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M6 2.5v7M2.5 6h7" stroke="white" stroke-width="2" />
-            </svg>
-          </button>
-        </div>
+        </section>
 
-        <!-- Panel konversi -->
-        <div id="panel-konversi" hidden>
-          <div id="baris-konversi"></div>
-
-          <div>
-            <button type="button" id="tombol-tambah-baris">
-              <span> Tambah konversi </span>
-            </button>
-          </div>
-
-          <div>
-            <button type="button" id="tombol-terapkan">
-              <span> Hitung </span>
-            </button>
-          </div>
-
-          <p id="pesan-konversi"></p>
-        </div>
-
-        <!-- Hasil setelah konversi -->
-        <div id="hasil-konversi" hidden>
-          <article>
-            <h3>Silase</h3>
-            <hr />
-            <div>
-              <img src="assets/silase.webp" alt="" />
-              <p>
-                Hijauan yang difermentasi agar lebih awet sebagai pakan kambing.
-              </p>
-            </div>
-            <hr />
-            <p id="hasil-konversi-silase">-</p>
-          </article>
-
-          <article>
-            <h3>Konsentrat</h3>
-            <hr />
-            <div>
-              <img src="assets/konsentrat.webp" alt="" />
-              <p>
-                Pakan bernutrisi padat untuk memenuhi kebutuhan energi dan
-                protein.
-              </p>
-            </div>
-            <hr />
-            <p id="hasil-konversi-konsentrat">-</p>
-          </article>
-
-          <article>
-            <h3>Hijauan segar</h3>
-            <hr />
-            <div>
-              <img src="assets/hijauan.webp" alt="" />
-              <p>
-                Daun, rumput, dan ranting muda yang diberikan langsung ke
-                kambing.
-              </p>
-            </div>
-            <hr />
-            <p id="hasil-konversi-hijauan">-</p>
-          </article>
-        </div>
+        <section>
+          <!-- Hasil rekomendasi dipindahkan ke sini -->
+        </section>
       </section>
     </main>
+
+    <script>
+      fetch("partials/navbar.html")
+        .then((response) => response.text())
+        .then((navbar) => {
+          document.getElementById("navbar").outerHTML = navbar;
+        });
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
