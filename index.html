@@ -163,6 +163,19 @@
         .then((response) => response.text())
         .then((navbar) => {
           document.getElementById("navbar").outerHTML = navbar;
+          const halaman = location.pathname.split("/").pop() || "index.html";
+
+          document.querySelectorAll("[data-nav]").forEach((link) => {
+            const aktif =
+              (link.dataset.nav === "app" &&
+                ["index.html", "hitung.html"].includes(halaman)) ||
+              (link.dataset.nav === "history" && halaman === "history.html") ||
+              (link.dataset.nav === "about" && halaman === "about.html");
+
+            if (aktif) {
+              link.setAttribute("aria-current", "page");
+            }
+          });
         });
     </script>
     <script src="script.js"></script>

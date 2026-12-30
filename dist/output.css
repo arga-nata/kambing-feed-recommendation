@@ -493,6 +493,12 @@
       color: color-mix(in oklab, var(--color-black) 50%, transparent);
     }
   }
+  .text-black\/80 {
+    color: color-mix(in srgb, #000 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-black) 80%, transparent);
+    }
+  }
   .text-white {
     color: var(--color-white);
   }
@@ -554,6 +560,9 @@
     .hover\:text-white:hover {
       color: var(--color-white);
     }
+  }
+  .aria-\[current\=page\]\:text-white[aria-current="page"] {
+    color: var(--color-white);
   }
 }
 input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button {

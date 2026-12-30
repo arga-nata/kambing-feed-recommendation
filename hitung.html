@@ -39,7 +39,7 @@
             class="flex w-full max-w-[200px] h-fit items-center gap-[10px] p-[15px]"
           >
             <iconify-icon
-              icon="andrsrxn:arrow-left-line"
+              icon="coolicons:credit-card-return-corner-sharp"
               class="text-[24px] text-black"
               aria-hidden="true"
             ></iconify-icon>
@@ -185,7 +185,7 @@
             class="flex w-full max-w-[200px] items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-[#111827]"
           >
             <iconify-icon
-              icon="biskit:collapse-bottom"
+              icon="bx:window-open"
               class="text-[24px]"
             ></iconify-icon>
             <span class="font-medium text-[16px]">Buka</span>
@@ -200,86 +200,95 @@
           class="flex flex-col w-full gap-[20px] p-[10px]"
           hidden
         >
-          <div class="flex w-full h-fit items-end gap-[20px]">
-            <!-- Dari pakan -->
+          <div
+            id="daftar-konversi"
+            class="flex flex-col w-full h-fit gap-[20px]"
+          >
             <div
-              class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
+              class="flex w-full h-fit items-end gap-[20px]"
+              data-baris-konversi
             >
-              <label for="dari-pakan" class="font-medium text-[16px]">
-                Dari pakan
-              </label>
+              <!-- Dari pakan -->
               <div
-                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
               >
-                <select
-                  id="dari-pakan"
-                  class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer"
+                <label for="dari-pakan" class="font-medium text-[16px]">
+                  Dari pakan
+                </label>
+                <div
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
                 >
-                  <option value="" selected disabled>Dari pakan</option>
-                  <option value="silase">Silase</option>
-                  <option value="konsentrat">Konsentrat</option>
-                  <option value="hijauan">Hijauan segar</option>
-                </select>
+                  <select
+                    id="dari-pakan"
+                    data-peran="dari"
+                    class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer"
+                  >
+                    <option value="" selected disabled>Dari pakan</option>
+                    <option value="silase">Silase</option>
+                    <option value="konsentrat">Konsentrat</option>
+                    <option value="hijauan">Hijauan segar</option>
+                  </select>
+                </div>
               </div>
-            </div>
 
-            <!-- Jumlah -->
-            <div
-              class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
-            >
-              <label
-                id="label-jumlah-pakan"
-                for="jumlah-pakan"
-                class="font-medium text-[16px]"
-              >
-                Jumlah pakan
-              </label>
+              <!-- Jumlah -->
               <div
-                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
               >
-                <input
-                  id="jumlah-pakan"
-                  type="number"
-                  min="0.01"
-                  step="0.01"
-                  inputmode="decimal"
-                  placeholder="Contoh: 1"
-                  class="flex w-full font-normal text-[16px] placeholder:text-black/50 outline-none"
-                />
-                <span class="font-normal text-[16px]">kg</span>
-              </div>
-            </div>
-
-            <!-- Konversi ke -->
-            <button
-              type="button"
-              id="tombol-konversi-ke"
-              aria-label="Arah konversi pakan"
-              class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap"
-            >
-              <iconify-icon
-                icon="bx:transfer"
-                class="text-[24px] text-[#111827]"
-                aria-hidden="true"
-              ></iconify-icon>
-            </button>
-
-            <!-- Ke pakan -->
-            <div class="flex flex-col w-full h-fit gap-[5px]">
-              <label for="ke-pakan" class="font-medium text-[16px]">
-                Ke pakan
-              </label>
-
-              <div
-                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-              >
-                <select
-                  id="ke-pakan"
-                  class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed"
-                  disabled
+                <label
+                  id="label-jumlah-pakan"
+                  for="jumlah-pakan"
+                  class="font-medium text-[16px]"
                 >
-                  <option value="" selected disabled>Ke pakan</option>
-                </select>
+                  Jumlah pakan
+                </label>
+                <div
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                >
+                  <input
+                    id="jumlah-pakan"
+                    data-peran="jumlah"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="Contoh: 1,5"
+                    class="flex w-full font-normal text-[16px] placeholder:text-black/50 outline-none"
+                  />
+                  <span class="font-normal text-[16px]">kg</span>
+                </div>
+              </div>
+
+              <!-- Konversi ke -->
+              <button
+                type="button"
+                id="tombol-konversi-ke"
+                aria-label="Arah konversi pakan"
+                class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap"
+              >
+                <iconify-icon
+                  icon="bx:transfer"
+                  class="text-[24px] text-[#111827]"
+                  aria-hidden="true"
+                ></iconify-icon>
+              </button>
+
+              <!-- Ke pakan -->
+              <div class="flex flex-col w-full h-fit gap-[5px]">
+                <label for="ke-pakan" class="font-medium text-[16px]">
+                  Ke pakan
+                </label>
+
+                <div
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                >
+                  <select
+                    id="ke-pakan"
+                    data-peran="ke"
+                    class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed"
+                    disabled
+                  >
+                    <option value="" selected disabled>Ke pakan</option>
+                  </select>
+                </div>
               </div>
             </div>
           </div>
@@ -290,7 +299,7 @@
             id="tombol-tambah-baris"
             class="flex w-full h-fit items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-black/80"
           >
-            <span class="font-medium text-[16px] text-black/50 cursor-pointer">
+            <span class="font-medium text-[16px] text-black/80 cursor-pointer">
               Tambah Konversi
             </span>
           </button>
@@ -452,7 +461,29 @@
         ],
       };
 
-      dariPakan.addEventListener("change", () => {
+      function isiTujuan(baris) {
+        const dari = baris.querySelector('[data-peran="dari"]');
+        const ke = baris.querySelector('[data-peran="ke"]');
+
+        ke.innerHTML = '<option value="" selected disabled>Ke pakan</option>';
+
+        if (!dari.value) {
+          ke.disabled = true;
+          return;
+        }
+
+        for (const [value, label] of pilihanTujuan[dari.value]) {
+          ke.add(new Option(label, value));
+        }
+
+        ke.disabled = false;
+      }
+
+      dariPakan.addEventListener("change", (event) => {
+        const baris = event.target.closest("[data-baris-konversi]");
+
+        isiTujuan(baris);
+
         const namaPakan = {
           silase: "Silase",
           konsentrat: "Konsentrat",
@@ -460,17 +491,10 @@
         };
 
         labelJumlahPakan.textContent = `Jumlah ${namaPakan[dariPakan.value].toLowerCase()}`;
-        kePakan.innerHTML =
-          '<option value="" selected disabled>Ke pakan</option>';
-
-        for (const [value, label] of pilihanTujuan[dariPakan.value]) {
-          kePakan.add(new Option(label, value));
-        }
 
         dariPakan.classList.remove("text-black/50");
         dariPakan.classList.add("text-black");
 
-        kePakan.disabled = false;
         kePakan.classList.remove("cursor-not-allowed");
         kePakan.classList.add("cursor-pointer");
         kePakan.classList.add("text-black/50");
@@ -500,10 +524,94 @@
       const jumlahPakan = document.getElementById("jumlah-pakan");
       const dataKambing = JSON.parse(localStorage.getItem("dataKambing"));
 
+      const daftarKonversi = document.getElementById("daftar-konversi");
+      const tombolTambahBaris = document.getElementById("tombol-tambah-baris");
+
+      tombolTambahBaris.addEventListener("click", () => {
+        if (daftarKonversi.children.length >= 2) {
+          return;
+        }
+
+        const barisBaru = document.createElement("div");
+
+        barisBaru.className = "flex w-full h-fit items-end gap-[20px]";
+
+        barisBaru.dataset.barisKonversi = "";
+
+        barisBaru.innerHTML = `
+    <div class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]">
+      <label for="dari-pakan-2" class="font-medium text-[16px]">
+        Dari pakan
+      </label>
+      <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+        <select id="dari-pakan-2" data-peran="dari" class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer">
+          <option value="" selected disabled>Dari pakan</option>
+          <option value="silase">Silase</option>
+          <option value="konsentrat">Konsentrat</option>
+          <option value="hijauan">Hijauan segar</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]">
+      <label for="jumlah-pakan-2" class="font-medium text-[16px]">
+        Jumlah pakan
+      </label>
+      <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+        <input
+          id="jumlah-pakan-2"
+          data-peran="jumlah"
+          type="text"
+          inputmode="decimal"
+          placeholder="Contoh: 1,5"
+          class="flex w-full font-normal text-[16px] placeholder:text-black/50 outline-none"
+        />
+        <span class="font-normal text-[16px]">kg</span>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap"
+      aria-label="Arah konversi pakan"
+    >
+      <iconify-icon
+        icon="bx:transfer"
+        class="text-[24px] text-[#111827]"
+        aria-hidden="true"
+      ></iconify-icon>
+    </button>
+
+    <div class="flex flex-col w-full h-fit gap-[5px]">
+      <label for="ke-pakan-2" class="font-medium text-[16px]">
+        Ke pakan
+      </label>
+      <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+        <select
+          id="ke-pakan-2"
+          data-peran="ke"
+          disabled
+          class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed"
+        >
+          <option value="" selected disabled>Ke pakan</option>
+        </select>
+      </div>
+    </div>
+  `;
+
+        daftarKonversi.appendChild(barisBaru);
+      });
+
+      jumlahPakan.addEventListener("keydown", (event) => {
+        if (["e", "E", "+", "-"].includes(event.key)) {
+          event.preventDefault();
+        }
+      });
+
       tombolTerapkan.addEventListener("click", () => {
         const dari = document.getElementById("dari-pakan").value;
         const ke = document.getElementById("ke-pakan").value;
-        const jumlah = Number(jumlahPakan.value);
+        const jumlah = Number(jumlahPakan.value.replace(",", "."));
         const ideal = dataKambing?.ideal?.segar;
 
         if (!dari) {
@@ -597,6 +705,20 @@
         .then((response) => response.text())
         .then((navbar) => {
           document.getElementById("navbar").outerHTML = navbar;
+
+          const halaman = location.pathname.split("/").pop() || "index.html";
+
+          document.querySelectorAll("[data-nav]").forEach((link) => {
+            const aktif =
+              (link.dataset.nav === "app" &&
+                ["index.html", "hitung.html"].includes(halaman)) ||
+              (link.dataset.nav === "history" && halaman === "history.html") ||
+              (link.dataset.nav === "about" && halaman === "about.html");
+
+            if (aktif) {
+              link.setAttribute("aria-current", "page");
+            }
+          });
         });
     </script>
     <!-- <script src="script.js"></script> -->
