@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Hasil Rekomendasi Pakan Kambing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="dist/output.css" />
+
+    <script
+      type="module"
+      src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"
+    ></script>
+  </head>
+
+  <body>
+    <!-- Frame utama Figma -->
+    <main class="flex flex-col w-full h-fit items-center justify-center">
+      <!-- Navbar -->
+      <div id="navbar"></div>
+
+      <!-- Isinya -->
+      <section
+        class="flex flex-col w-full h-fit items-center justify-center gap-[25px] p-[25px]"
+      >
+        <!-- Tombol Kembali -->
+        <div class="flex w-full h-fit items-center gap-[10px]">
+          <a
+            href="home.html"
+            class="flex w-full max-w-[200px] h-fit items-center gap-[10px] p-[15px]"
+          >
+            <iconify-icon
+              icon="andrsrxn:arrow-left-line"
+              class="text-[24px] text-black"
+              aria-hidden="true"
+            ></iconify-icon>
+            <span class="font-medium text-[16px] text-[#111827]">
+              Kembali
+            </span>
+          </a>
+        </div>
+
+        <!-- Kebutuhan Pakan Ideal -->
+        <header
+          class="flex flex-col w-full h-fit items-baseline gap-[5px] p-[10px]"
+        >
+          <h1 class="font-semibold text-[24px] text-[#111827]">
+            Kebutuhan Pakan Ideal
+          </h1>
+
+          <p class="font-normal text-[16px]">
+            Takaran pakan harian untuk satu ekor kambing.
+          </p>
+        </header>
+
+        <!-- Garis -->
+        <hr class="w-full h-px border-0 bg-black/25" />
+
+        <!-- Output 3 jenis pakan -->
+        <section class="flex w-full h-fit items-baseline gap-[30px] p-[10px]">
+          <!-- Silase -->
+          <article
+            class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          >
+            <h2 class="font-medium text-[24px]">Silase</h2>
+
+            <!-- Garis -->
+            <hr class="w-full h-px border-0 bg-black/25" />
+
+            <div
+              class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
+            >
+              <img
+                src="assets/silase.webp"
+                alt="Silase"
+                class="w-[150px] h-[150px] object-cover rounded-full"
+              />
+
+              <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
+                Hijauan yang difermentasi agar lebih awet sebagai pakan kambing.
+              </p>
+            </div>
+
+            <hr class="w-full h-px border-0 bg-black/25" />
+
+            <p
+              id="hasil-silase"
+              class="w-full font-normal text-[16px] text-center"
+            >
+              -
+            </p>
+          </article>
+
+          <!-- Konsentrat -->
+          <article
+            class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          >
+            <!-- Judul -->
+            <h2 class="font-medium text-[24px]">Konsentrat</h2>
+            <!-- Garis -->
+            <hr class="w-full h-px border-0 bg-black/25" />
+            <div
+              class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
+            >
+              <!-- Gambar -->
+              <img
+                src="assets/konsentrat.webp"
+                alt="Konsentrat"
+                class="w-[150px] h-[150px] object-cover rounded-full"
+              />
+              <!-- Deskripsi -->
+              <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
+                Pakan bernutrisi padat untuk memenuhi kebutuhan energi dan
+                protein.
+              </p>
+            </div>
+
+            <!-- Garis -->
+            <hr class="w-full h-px border-0 bg-black/25" />
+            <!-- Hasil -->
+            <p
+              id="hasil-konsentrat"
+              class="w-full font-normal text-[16px] text-center"
+            >
+              -
+            </p>
+          </article>
+
+          <!-- Hijauan segar -->
+          <article
+            class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          >
+            <h2 class="font-medium text-[24px]">Hijauan segar</h2>
+            <hr class="w-full h-px border-0 bg-black/25" />
+            <div
+              class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
+            >
+              <img
+                src="assets/hijauan.webp"
+                alt="Hijauan segar"
+                class="w-[150px] h-[150px] object-cover rounded-full"
+              />
+              <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
+                Daun, rumput, dan ranting muda yang diberikan langsung ke
+                kambing.
+              </p>
+            </div>
+            <hr class="w-full h-px border-0 bg-black/25" />
+            <p
+              id="hasil-hijauan"
+              class="w-full font-normal text-[16px] text-center"
+            >
+              -
+            </p>
+          </article>
+        </section>
+
+        <!-- Konversi Dosis Pakan Buka -->
+        <section
+          class="flex w-full h-fit items-center justify-between p-[10px]"
+        >
+          <div class="flex flex-col w-fit h-fit items-start gap-[5px]">
+            <!-- Judul -->
+            <h2 class="font-semibold text-[24px] text-[#111827]">
+              Konversi Dosis Pakan
+            </h2>
+            <!-- Deskripsi -->
+            <p class="font-normal text-[16px]">
+              Pilih pakan, jumlah yang dikonversi, dan pakan tujuannya.
+            </p>
+          </div>
+          <!-- Tombol buka -->
+          <button
+            type="button"
+            id="tombol-konversi"
+            class="flex w-full max-w-[200px] items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-[#111827]"
+          >
+            <iconify-icon
+              icon="biskit:collapse-bottom"
+              class="text-[24px]"
+            ></iconify-icon>
+            <span class="font-medium text-[16px]">Buka</span>
+          </button>
+        </section>
+
+        <!-- Garis -->
+        <hr class="w-full h-px border-0 bg-black/25" />
+
+        <div
+          id="panel-konversi"
+          class="flex flex-col w-full gap-[20px] p-[10px]"
+          hidden
+        >
+          <div class="flex w-full h-fit items-end gap-[20px]">
+            <!-- Dari pakan -->
+            <div
+              class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
+            >
+              <label for="dari-pakan" class="font-medium text-[16px]">
+                Dari pakan
+              </label>
+              <div
+                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <select
+                  id="dari-pakan"
+                  class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer"
+                >
+                  <option value="" selected disabled>Dari pakan</option>
+                  <option value="silase">Silase</option>
+                  <option value="konsentrat">Konsentrat</option>
+                  <option value="hijauan">Hijauan segar</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Jumlah -->
+            <div
+              class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
+            >
+              <label for="jumlah-pakan" class="font-medium text-[16px]">
+                Jumlah
+              </label>
+              <div
+                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <input
+                  id="jumlah-pakan"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  inputmode="decimal"
+                  placeholder="Contoh: 1"
+                  class="flex w-full font-normal text-[16px] placeholder:text-black/50 outline-none"
+                />
+                <span class="font-normal text-[16px]">kg</span>
+              </div>
+            </div>
+
+            <!-- Konversi ke -->
+            <button
+              type="button"
+              id="tombol-konversi-ke"
+              class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap"
+            >
+              <span class="font-medium text-[16px] text-[#111827]">
+                Konversi ke
+              </span>
+              <iconify-icon
+                icon="bx:transfer"
+                class="text-[24px] text-[#111827]"
+              ></iconify-icon>
+            </button>
+
+            <!-- Ke pakan -->
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="ke-pakan" class="font-medium text-[16px]">
+                Ke pakan
+              </label>
+
+              <div
+                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <select
+                  id="ke-pakan"
+                  class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed"
+                  disabled
+                >
+                  <option value="" selected disabled>Ke pakan</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tambah konversi -->
+          <button
+            type="button"
+            id="tombol-tambah-baris"
+            class="flex w-full h-fit items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-black/80"
+          >
+            <span class="font-medium text-[16px] text-black/50 cursor-pointer">
+              Tambah Konversi
+            </span>
+          </button>
+
+          <!-- Frame tombol -->
+          <div class="flex w-full h-fit items-center gap-[20px]">
+            <!-- Tombol hitung -->
+            <button
+              type="button"
+              id="tombol-terapkan"
+              class="flex w-full h-fit items-center justify-center gap-[10px] p-[15px] rounded-[10px] bg-[#111827] shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
+            >
+              <iconify-icon
+                icon="hugeicons:calculate"
+                class="text-[24px] text-white"
+                aria-hidden="true"
+              ></iconify-icon>
+              <span class="font-medium text-[16px] text-white">Hitung</span>
+            </button>
+
+            <!-- Tombol reset -->
+            <button
+              type="button"
+              id="tombol-reset-konversi"
+              class="flex w-full h-fit items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-[#111827] cursor-pointer"
+            >
+              <iconify-icon
+                icon="bx:reset"
+                class="text-[24px] text-[#111827]"
+                aria-hidden="true"
+              ></iconify-icon>
+              <span class="font-medium text-[16px] text-[#111827]">Reset</span>
+            </button>
+          </div>
+
+          <div id="hasil-konversi" hidden>
+            <!-- Output 3 jenis pakan -->
+            <section
+              class="flex w-full h-fit items-baseline gap-[30px] p-[10px]"
+            >
+              <!-- Silase -->
+              <article
+                class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <h2 class="font-medium text-[24px]">Silase</h2>
+
+                <!-- Garis -->
+                <hr class="w-full h-px border-0 bg-black/25" />
+
+                <div
+                  class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
+                >
+                  <img
+                    src="assets/silase.webp"
+                    alt="Silase"
+                    class="w-[150px] h-[150px] object-cover rounded-full"
+                  />
+
+                  <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
+                    Hijauan yang difermentasi agar lebih awet sebagai pakan
+                    kambing.
+                  </p>
+                </div>
+
+                <hr class="w-full h-px border-0 bg-black/25" />
+
+                <p
+                  id="hasil-konversi-silase"
+                  class="w-full font-normal text-[16px] text-center"
+                >
+                  -
+                </p>
+              </article>
+
+              <!-- Konsentrat -->
+              <article
+                class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <!-- Judul -->
+                <h2 class="font-medium text-[24px]">Konsentrat</h2>
+                <!-- Garis -->
+                <hr class="w-full h-px border-0 bg-black/25" />
+                <div
+                  class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
+                >
+                  <!-- Gambar -->
+                  <img
+                    src="assets/konsentrat.webp"
+                    alt="Konsentrat"
+                    class="w-[150px] h-[150px] object-cover rounded-full"
+                  />
+                  <!-- Deskripsi -->
+                  <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
+                    Pakan bernutrisi padat untuk memenuhi kebutuhan energi dan
+                    protein.
+                  </p>
+                </div>
+
+                <!-- Garis -->
+                <hr class="w-full h-px border-0 bg-black/25" />
+                <!-- Hasil -->
+                <p
+                  id="hasil-konversi-konsentrat"
+                  class="w-full font-normal text-[16px] text-center"
+                >
+                  -
+                </p>
+              </article>
+
+              <!-- Hijauan segar -->
+              <article
+                class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <h2 class="font-medium text-[24px]">Hijauan segar</h2>
+                <hr class="w-full h-px border-0 bg-black/25" />
+                <div
+                  class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
+                >
+                  <img
+                    src="assets/hijauan.webp"
+                    alt="Hijauan segar"
+                    class="w-[150px] h-[150px] object-cover rounded-full"
+                  />
+                  <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
+                    Daun, rumput, dan ranting muda yang diberikan langsung ke
+                    kambing.
+                  </p>
+                </div>
+                <hr class="w-full h-px border-0 bg-black/25" />
+                <p
+                  id="hasil-konversi-hijauan"
+                  class="w-full font-normal text-[16px] text-center"
+                >
+                  -
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const dariPakan = document.getElementById("dari-pakan");
+      const kePakan = document.getElementById("ke-pakan");
+
+      const pilihanTujuan = {
+        silase: [
+          ["konsentrat", "Konsentrat"],
+          ["hijauan", "Hijauan segar"],
+        ],
+        konsentrat: [
+          ["silase", "Silase"],
+          ["hijauan", "Hijauan segar"],
+        ],
+        hijauan: [
+          ["silase", "Silase"],
+          ["konsentrat", "Konsentrat"],
+        ],
+      };
+
+      dariPakan.addEventListener("change", () => {
+        kePakan.innerHTML =
+          '<option value="" selected disabled>Ke pakan</option>';
+
+        for (const [value, label] of pilihanTujuan[dariPakan.value]) {
+          kePakan.add(new Option(label, value));
+        }
+
+        dariPakan.classList.remove("text-black/50");
+        dariPakan.classList.add("text-black");
+
+        kePakan.disabled = false;
+        kePakan.classList.remove("cursor-not-allowed");
+        kePakan.classList.add("cursor-pointer");
+        kePakan.classList.add("text-black/50");
+      });
+
+      kePakan.addEventListener("change", () => {
+        kePakan.classList.toggle("text-black/50", kePakan.value === "");
+        kePakan.classList.toggle("text-black", kePakan.value !== "");
+      });
+    </script>
+
+    <script>
+      const panelKonversi = document.getElementById("panel-konversi");
+      const tombolKonversi = document.getElementById("tombol-konversi");
+
+      tombolKonversi.addEventListener("click", () => {
+        const terbuka = panelKonversi.hidden;
+
+        panelKonversi.hidden = !terbuka;
+        tombolKonversi.querySelector("span").textContent = terbuka
+          ? "Tutup"
+          : "Buka";
+      });
+    </script>
+    <script>
+      const tombolTerapkan = document.getElementById("tombol-terapkan");
+      const jumlahPakan = document.getElementById("jumlah-pakan");
+      const dataKambing = JSON.parse(localStorage.getItem("dataKambing"));
+
+      tombolTerapkan.addEventListener("click", () => {
+        const dari = document.getElementById("dari-pakan").value;
+        const ke = document.getElementById("ke-pakan").value;
+        const jumlah = Number(jumlahPakan.value);
+        const ideal = dataKambing?.ideal?.segar;
+
+        if (!dari) {
+          document
+            .getElementById("dari-pakan")
+            .setCustomValidity("Silakan pilih pakan sumber terlebih dahulu.");
+          document.getElementById("dari-pakan").reportValidity();
+          return;
+        }
+        document.getElementById("dari-pakan").setCustomValidity("");
+
+        if (jumlahPakan.value.trim() === "") {
+          jumlahPakan.setCustomValidity(
+            "Silakan isi jumlah pakan terlebih dahulu.",
+          );
+          jumlahPakan.reportValidity();
+          return;
+        }
+        if (!Number.isFinite(jumlah) || jumlah <= 0) {
+          jumlahPakan.setCustomValidity(
+            "Jumlah pakan harus lebih besar dari 0.",
+          );
+          jumlahPakan.reportValidity();
+          return;
+        }
+        jumlahPakan.setCustomValidity("");
+
+        if (!ke) {
+          document
+            .getElementById("ke-pakan")
+            .setCustomValidity("Silakan pilih pakan tujuan terlebih dahulu.");
+          document.getElementById("ke-pakan").reportValidity();
+          return;
+        }
+        document.getElementById("ke-pakan").setCustomValidity("");
+
+        if (!ideal || jumlah > ideal[dari]) {
+          jumlahPakan.setCustomValidity(
+            `Jumlah tidak boleh melebihi dosis ideal ${ideal?.[dari]?.toFixed(2) ?? "yang tersedia"} kg.`,
+          );
+          jumlahPakan.reportValidity();
+          return;
+        }
+
+        const fraksiBk = {
+          silase: 0.38,
+          konsentrat: 0.88,
+          hijauan: 0.25,
+        };
+        const hasil = { ...ideal };
+        const bkPindah = jumlah * fraksiBk[dari];
+
+        hasil[dari] -= jumlah;
+        hasil[ke] += bkPindah / fraksiBk[ke];
+
+        document.getElementById("hasil-konversi").hidden = false;
+        document.getElementById("hasil-konversi-silase").textContent =
+          `${hasil.silase.toFixed(2).replace(".", ",")} kg/hari`;
+        document.getElementById("hasil-konversi-konsentrat").textContent =
+          `${hasil.konsentrat.toFixed(2).replace(".", ",")} kg/hari`;
+        document.getElementById("hasil-konversi-hijauan").textContent =
+          `${hasil.hijauan.toFixed(2).replace(".", ",")} kg/hari`;
+      });
+    </script>
+    <script>
+      fetch("partials/navbar.html")
+        .then((response) => response.text())
+        .then((navbar) => {
+          document.getElementById("navbar").outerHTML = navbar;
+        });
+    </script>
+    <!-- <script src="script.js"></script> -->
+    <script>
+      const data = JSON.parse(localStorage.getItem("dataKambing"));
+
+      if (data?.ideal?.segar) {
+        document.getElementById("hasil-silase").textContent =
+          `${data.ideal.segar.silase.toFixed(2).replace(".", ",")} kg/hari`;
+
+        document.getElementById("hasil-konsentrat").textContent =
+          `${data.ideal.segar.konsentrat.toFixed(2).replace(".", ",")} kg/hari`;
+
+        document.getElementById("hasil-hijauan").textContent =
+          `${data.ideal.segar.hijauan.toFixed(2).replace(".", ",")} kg/hari`;
+      }
+    </script>
+  </body>
+</html>

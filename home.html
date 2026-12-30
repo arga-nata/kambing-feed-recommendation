@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rekomendasi Pakan Kambing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="dist/output.css" />
+
+    <script
+      type="module"
+      src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"
+    ></script>
+  </head>
+
+  <body>
+    <main class="flex flex-col w-full h-fit items-center justify-center">
+      <div id="navbar"></div>
+
+      <section
+        class="flex flex-col w-full h-fit items-center justify-center gap-[25px] px-[25px] py-[25px]"
+      >
+        <header
+          class="flex flex-col w-full h-fit items-start justify-center gap-[5px] px-[10px] py-[10px]"
+        >
+          <h1 class="font-semibold text-[36px]">Rekomendasi Pakan Kambing</h1>
+          <p class="font-normal text-[16px]">
+            Tentukan kebutuhan pakan harian berdasarkan umur, berat badan, dan
+            jenis kambing.
+          </p>
+        </header>
+
+        <hr class="w-full h-px border-0 bg-black/25" />
+
+        <section
+          class="flex w-full h-fit items-center gap-[10px] px-[10px] py-[10px]"
+        >
+          <div
+            class="flex flex-col max-w-[500px] w-full h-fit items-center justify-center gap-[25px] px-[25px] py-[25px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          >
+            <h2 class="font-semibold text-[24px]">Data Kambing</h2>
+            <hr class="w-full h-px border-0 bg-black/25" />
+
+            <!-- Umur -->
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="umur" class="font-medium text-[16px]">Umur</label>
+              <div
+                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <input
+                  id="umur"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Contoh: 6"
+                  class="font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
+                />
+                <span class="font-normal text-[16px]">bulan</span>
+              </div>
+            </div>
+
+            <!-- Berat badan -->
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="berat" class="font-medium text-[16px]"
+                >Berat badan</label
+              >
+              <div
+                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <input
+                  id="berat"
+                  type="number"
+                  min="0.1"
+                  step="0.1"
+                  placeholder="Contoh: 40"
+                  class="font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
+                />
+                <span class="font-normal text-[16px]">kg</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="jenis" class="font-medium text-[16px]">Jenis</label>
+              <div
+                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <select
+                  id="jenis"
+                  class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer"
+                >
+                  <option value="">Jenis Kambing</option>
+                  <option value="PE">PE</option>
+                  <option value="Boerawa">Boerawa</option>
+                  <option value="Jawa Randu">Jawa Randu</option>
+                </select>
+              </div>
+            </div>
+
+            <div
+              class="flex w-full h-fit items-start gap-[20px] px-[10px] py-[10px]"
+            >
+              <button
+                type="button"
+                id="tombol-hitung"
+                class="flex w-full h-fit items-center justify-center gap-[10px] px-[15px] py-[15px] rounded-[10px] bg-[#111827] shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
+              >
+                <iconify-icon
+                  icon="hugeicons:calculate"
+                  class="text-[24px] text-white"
+                ></iconify-icon>
+
+                <span class="font-medium text-[16px] text-white">Hitung</span>
+              </button>
+
+              <button
+                type="button"
+                id="tombol-reset"
+                class="flex w-full h-fit items-center justify-center gap-[10px] px-[15px] py-[15px] rounded-[10px] border border-dashed border-[#111827] cursor-pointer"
+              >
+                <iconify-icon
+                  icon="bx:reset"
+                  class="text-[24px] text-[#111827]"
+                ></iconify-icon>
+                <span class="font-medium text-[16px] text-[#111827]"
+                  >Reset</span
+                >
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] px-[10px] py-[10px]"
+          >
+            <img
+              id="gambar-kambing"
+              src="assets/goat.webp"
+              alt="waduh"
+              class="w-[800px] h-[500px] object-cover rounded-[10px]"
+            />
+            <!-- idk ini perlu ga -->
+            <p class="font-normal text-[14px]">
+              *gambar di atas merupakan ilustrasi AI
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <!-- Hasil rekomendasi dipindahkan ke sini -->
+        </section>
+      </section>
+    </main>
+
+    <script>
+      fetch("partials/navbar.html")
+        .then((response) => response.text())
+        .then((navbar) => {
+          document.getElementById("navbar").outerHTML = navbar;
+        });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
