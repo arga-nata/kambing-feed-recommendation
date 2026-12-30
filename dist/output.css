@@ -183,6 +183,9 @@
   .h-\[54px\] {
     height: 54px;
   }
+  .h-\[56px\] {
+    height: 56px;
+  }
   .h-\[72px\] {
     height: 72px;
   }
@@ -206,6 +209,9 @@
   }
   .h-fit {
     height: fit-content;
+  }
+  .h-full {
+    height: 100%;
   }
   .h-px {
     height: 1px;
@@ -515,6 +521,30 @@
     color: color-mix(in srgb, #000 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-black) 50%, transparent);
+    }
+  }
+  .focus-within\:outline:focus-within {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .focus-within\:outline-1:focus-within {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .focus-within\:outline-2:focus-within {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  .focus-within\:outline-\[\#111827\]:focus-within {
+    outline-color: #111827;
+  }
+  .focus-within\:outline-black:focus-within {
+    outline-color: var(--color-black);
+  }
+  .focus-within\:outline-black\/50:focus-within {
+    outline-color: color-mix(in srgb, #000 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      outline-color: color-mix(in oklab, var(--color-black) 50%, transparent);
     }
   }
   @media (hover: hover) {

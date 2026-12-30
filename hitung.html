@@ -34,6 +34,7 @@
         <!-- Tombol Kembali -->
         <div class="flex w-full h-fit items-center gap-[10px]">
           <a
+            id="tombol-kembali"
             href="index.html"
             class="flex w-full max-w-[200px] h-fit items-center gap-[10px] p-[15px]"
           >
@@ -226,8 +227,12 @@
             <div
               class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
             >
-              <label for="jumlah-pakan" class="font-medium text-[16px]">
-                Jumlah
+              <label
+                id="label-jumlah-pakan"
+                for="jumlah-pakan"
+                class="font-medium text-[16px]"
+              >
+                Jumlah pakan
               </label>
               <div
                 class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
@@ -249,14 +254,13 @@
             <button
               type="button"
               id="tombol-konversi-ke"
+              aria-label="Arah konversi pakan"
               class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap"
             >
-              <span class="font-medium text-[16px] text-[#111827]">
-                Konversi ke
-              </span>
               <iconify-icon
                 icon="bx:transfer"
                 class="text-[24px] text-[#111827]"
+                aria-hidden="true"
               ></iconify-icon>
             </button>
 
@@ -431,6 +435,7 @@
     <script>
       const dariPakan = document.getElementById("dari-pakan");
       const kePakan = document.getElementById("ke-pakan");
+      const labelJumlahPakan = document.getElementById("label-jumlah-pakan");
 
       const pilihanTujuan = {
         silase: [
@@ -448,6 +453,13 @@
       };
 
       dariPakan.addEventListener("change", () => {
+        const namaPakan = {
+          silase: "Silase",
+          konsentrat: "Konsentrat",
+          hijauan: "Hijauan segar",
+        };
+
+        labelJumlahPakan.textContent = `Jumlah ${namaPakan[dariPakan.value].toLowerCase()}`;
         kePakan.innerHTML =
           '<option value="" selected disabled>Ke pakan</option>';
 
@@ -557,6 +569,30 @@
       });
     </script>
     <script>
+      const tombolResetKonversi = document.getElementById(
+        "tombol-reset-konversi",
+      );
+      const hasilKonversi = document.getElementById("hasil-konversi");
+
+      tombolResetKonversi.addEventListener("click", () => {
+        dariPakan.value = "";
+        dariPakan.classList.remove("text-black");
+        dariPakan.classList.add("text-black/50");
+
+        jumlahPakan.value = "";
+        jumlahPakan.setCustomValidity("");
+
+        kePakan.innerHTML =
+          '<option value="" selected disabled>Ke pakan</option>';
+        kePakan.disabled = true;
+        kePakan.classList.remove("text-black", "cursor-pointer");
+        kePakan.classList.add("text-black/50", "cursor-not-allowed");
+        kePakan.setCustomValidity("");
+
+        hasilKonversi.hidden = true;
+      });
+    </script>
+    <script>
       fetch("partials/navbar.html")
         .then((response) => response.text())
         .then((navbar) => {
@@ -577,6 +613,25 @@
         document.getElementById("hasil-hijauan").textContent =
           `${data.ideal.segar.hijauan.toFixed(2).replace(".", ",")} kg/hari`;
       }
+    </script>
+    <script>
+      document
+        .getElementById("tombol-kembali")
+        .addEventListener("click", (event) => {
+          event.preventDefault();
+          window.location.replace("index.html");
+        });
+    </script>
+    <script>
+      jumlahPakan.addEventListener("keydown", (event) => {
+        if (["e", "E", "+", "-"].includes(event.key)) {
+          event.preventDefault();
+        }
+      });
+
+      jumlahPakan.addEventListener("input", () => {
+        jumlahPakan.value = jumlahPakan.value.replace(/[^0-9.,]/g, "");
+      });
     </script>
   </body>
 </html>

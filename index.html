@@ -52,7 +52,7 @@
             <div class="flex flex-col w-full h-fit gap-[5px]">
               <label for="umur" class="font-medium text-[16px]">Umur</label>
               <div
-                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
               >
                 <input
                   id="umur"
@@ -60,7 +60,7 @@
                   min="1"
                   step="1"
                   placeholder="Contoh: 6"
-                  class="font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
+                  class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
                 />
                 <span class="font-normal text-[16px]">bulan</span>
               </div>
@@ -72,7 +72,7 @@
                 >Berat badan</label
               >
               <div
-                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
               >
                 <input
                   id="berat"
@@ -80,22 +80,23 @@
                   min="0.1"
                   step="0.1"
                   placeholder="Contoh: 40"
-                  class="font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
+                  class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
                 />
                 <span class="font-normal text-[16px]">kg</span>
               </div>
             </div>
 
+            <!-- Jenis -->
             <div class="flex flex-col w-full h-fit gap-[5px]">
               <label for="jenis" class="font-medium text-[16px]">Jenis</label>
               <div
-                class="flex w-full h-fit items-center justify-between px-[15px] py-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
               >
                 <select
                   id="jenis"
-                  class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer"
+                  class="flex-1 font-normal text-[16px] text-black/50 cursor-pointer outline-none"
                 >
-                  <option value="">Jenis Kambing</option>
+                  <option value="" selected disabled>Jenis Kambing</option>
                   <option value="PE">PE</option>
                   <option value="Boerawa">Boerawa</option>
                   <option value="Jawa Randu">Jawa Randu</option>
