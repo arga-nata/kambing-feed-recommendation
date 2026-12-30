@@ -216,12 +216,12 @@
                   Dari pakan
                 </label>
                 <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
                 >
                   <select
                     id="dari-pakan"
                     data-peran="dari"
-                    class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer"
+                    class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer outline-none"
                   >
                     <option value="" selected disabled>Dari pakan</option>
                     <option value="silase">Silase</option>
@@ -243,7 +243,7 @@
                   Jumlah pakan
                 </label>
                 <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
                 >
                   <input
                     id="jumlah-pakan"
@@ -278,12 +278,12 @@
                 </label>
 
                 <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
                 >
                   <select
                     id="ke-pakan"
                     data-peran="ke"
-                    class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed"
+                    class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed outline-none"
                     disabled
                   >
                     <option value="" selected disabled>Ke pakan</option>
@@ -523,165 +523,207 @@
       const tombolTerapkan = document.getElementById("tombol-terapkan");
       const jumlahPakan = document.getElementById("jumlah-pakan");
       const dataKambing = JSON.parse(localStorage.getItem("dataKambing"));
-
       const daftarKonversi = document.getElementById("daftar-konversi");
       const tombolTambahBaris = document.getElementById("tombol-tambah-baris");
-
-      tombolTambahBaris.addEventListener("click", () => {
-        if (daftarKonversi.children.length >= 2) {
-          return;
-        }
-
-        const barisBaru = document.createElement("div");
-
-        barisBaru.className = "flex w-full h-fit items-end gap-[20px]";
-
-        barisBaru.dataset.barisKonversi = "";
-
-        barisBaru.innerHTML = `
-    <div class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]">
-      <label for="dari-pakan-2" class="font-medium text-[16px]">
-        Dari pakan
-      </label>
-      <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
-        <select id="dari-pakan-2" data-peran="dari" class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer">
-          <option value="" selected disabled>Dari pakan</option>
-          <option value="silase">Silase</option>
-          <option value="konsentrat">Konsentrat</option>
-          <option value="hijauan">Hijauan segar</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]">
-      <label for="jumlah-pakan-2" class="font-medium text-[16px]">
-        Jumlah pakan
-      </label>
-      <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
-        <input
-          id="jumlah-pakan-2"
-          data-peran="jumlah"
-          type="text"
-          inputmode="decimal"
-          placeholder="Contoh: 1,5"
-          class="flex w-full font-normal text-[16px] placeholder:text-black/50 outline-none"
-        />
-        <span class="font-normal text-[16px]">kg</span>
-      </div>
-    </div>
-
-    <button
-      type="button"
-      class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap"
-      aria-label="Arah konversi pakan"
-    >
-      <iconify-icon
-        icon="bx:transfer"
-        class="text-[24px] text-[#111827]"
-        aria-hidden="true"
-      ></iconify-icon>
-    </button>
-
-    <div class="flex flex-col w-full h-fit gap-[5px]">
-      <label for="ke-pakan-2" class="font-medium text-[16px]">
-        Ke pakan
-      </label>
-      <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
-        <select
-          id="ke-pakan-2"
-          data-peran="ke"
-          disabled
-          class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed"
-        >
-          <option value="" selected disabled>Ke pakan</option>
-        </select>
-      </div>
-    </div>
-  `;
-
-        daftarKonversi.appendChild(barisBaru);
-      });
-
-      jumlahPakan.addEventListener("keydown", (event) => {
-        if (["e", "E", "+", "-"].includes(event.key)) {
-          event.preventDefault();
-        }
-      });
-
-      tombolTerapkan.addEventListener("click", () => {
-        const dari = document.getElementById("dari-pakan").value;
-        const ke = document.getElementById("ke-pakan").value;
-        const jumlah = Number(jumlahPakan.value.replace(",", "."));
-        const ideal = dataKambing?.ideal?.segar;
-
-        if (!dari) {
-          document
-            .getElementById("dari-pakan")
-            .setCustomValidity("Silakan pilih pakan sumber terlebih dahulu.");
-          document.getElementById("dari-pakan").reportValidity();
-          return;
-        }
-        document.getElementById("dari-pakan").setCustomValidity("");
-
-        if (jumlahPakan.value.trim() === "") {
-          jumlahPakan.setCustomValidity(
-            "Silakan isi jumlah pakan terlebih dahulu.",
-          );
-          jumlahPakan.reportValidity();
-          return;
-        }
-        if (!Number.isFinite(jumlah) || jumlah <= 0) {
-          jumlahPakan.setCustomValidity(
-            "Jumlah pakan harus lebih besar dari 0.",
-          );
-          jumlahPakan.reportValidity();
-          return;
-        }
-        jumlahPakan.setCustomValidity("");
-
-        if (!ke) {
-          document
-            .getElementById("ke-pakan")
-            .setCustomValidity("Silakan pilih pakan tujuan terlebih dahulu.");
-          document.getElementById("ke-pakan").reportValidity();
-          return;
-        }
-        document.getElementById("ke-pakan").setCustomValidity("");
-
-        if (!ideal || jumlah > ideal[dari]) {
-          jumlahPakan.setCustomValidity(
-            `Jumlah tidak boleh melebihi dosis ideal ${ideal?.[dari]?.toFixed(2) ?? "yang tersedia"} kg.`,
-          );
-          jumlahPakan.reportValidity();
-          return;
-        }
-
-        const fraksiBk = {
-          silase: 0.38,
-          konsentrat: 0.88,
-          hijauan: 0.25,
-        };
-        const hasil = { ...ideal };
-        const bkPindah = jumlah * fraksiBk[dari];
-
-        hasil[dari] -= jumlah;
-        hasil[ke] += bkPindah / fraksiBk[ke];
-
-        document.getElementById("hasil-konversi").hidden = false;
-        document.getElementById("hasil-konversi-silase").textContent =
-          `${hasil.silase.toFixed(2).replace(".", ",")} kg/hari`;
-        document.getElementById("hasil-konversi-konsentrat").textContent =
-          `${hasil.konsentrat.toFixed(2).replace(".", ",")} kg/hari`;
-        document.getElementById("hasil-konversi-hijauan").textContent =
-          `${hasil.hijauan.toFixed(2).replace(".", ",")} kg/hari`;
-      });
-    </script>
-    <script>
       const tombolResetKonversi = document.getElementById(
         "tombol-reset-konversi",
       );
       const hasilKonversi = document.getElementById("hasil-konversi");
+      const fraksiBk = { silase: 0.38, konsentrat: 0.88, hijauan: 0.25 };
+      const namaPakan = {
+        silase: "Silase",
+        konsentrat: "Konsentrat",
+        hijauan: "Hijauan segar",
+      };
 
+      const nilaiJumlah = (input) =>
+        Number(input.value.trim().replace(",", "."));
+
+      const sumberTerpakai = (barisAktif) =>
+        [...daftarKonversi.children]
+          .filter((baris) => baris !== barisAktif)
+          .map((baris) => baris.querySelector('[data-peran="dari"]').value)
+          .filter(Boolean);
+
+      const isiSumber = (baris, sumberDikecualikan = []) => {
+        const select = baris.querySelector('[data-peran="dari"]');
+        const nilaiLama = select.value;
+        select.innerHTML =
+          '<option value="" selected disabled>Dari pakan</option>';
+
+        Object.entries(namaPakan).forEach(([value, label]) => {
+          if (!sumberDikecualikan.includes(value)) {
+            select.add(new Option(label, value));
+          }
+        });
+
+        if ([...select.options].some((opsi) => opsi.value === nilaiLama)) {
+          select.value = nilaiLama;
+        }
+      };
+
+      const isiTujuanBaris = (baris) => {
+        const dari = baris.querySelector('[data-peran="dari"]');
+        const ke = baris.querySelector('[data-peran="ke"]');
+        const nilaiLama = ke.value;
+
+        ke.innerHTML = '<option value="" selected disabled>Ke pakan</option>';
+        Object.entries(namaPakan).forEach(([value, label]) => {
+          if (value !== dari.value) ke.add(new Option(label, value));
+        });
+        ke.disabled = !dari.value;
+        if ([...ke.options].some((opsi) => opsi.value === nilaiLama)) {
+          ke.value = nilaiLama;
+        }
+      };
+
+      const pasangBaris = (baris) => {
+        const dari = baris.querySelector('[data-peran="dari"]');
+        const jumlah = baris.querySelector('[data-peran="jumlah"]');
+        const ke = baris.querySelector('[data-peran="ke"]');
+
+        dari.addEventListener("change", () => {
+          isiTujuanBaris(baris);
+          dari.classList.remove("text-black/50");
+          dari.classList.add("text-black");
+          const label = baris.querySelector("label[for^=jumlah]");
+          label.textContent = `Jumlah ${namaPakan[dari.value].toLowerCase()}`;
+        });
+
+        ke.addEventListener("change", () => {
+          ke.classList.toggle("text-black/50", !ke.value);
+          ke.classList.toggle("text-black", Boolean(ke.value));
+        });
+
+        jumlah.addEventListener("keydown", (event) => {
+          if (["e", "E", "+", "-"].includes(event.key)) {
+            event.preventDefault();
+          }
+        });
+        jumlah.addEventListener("input", () => {
+          jumlah.value = jumlah.value.replace(/[^0-9.,]/g, "");
+        });
+      };
+
+      pasangBaris(daftarKonversi.firstElementChild);
+
+      tombolTambahBaris.addEventListener("click", () => {
+        if (daftarKonversi.children.length >= 2) return;
+
+        const barisBaru = document.createElement("div");
+        barisBaru.className = "flex w-full h-fit items-end gap-[20px]";
+        barisBaru.dataset.barisKonversi = "";
+        barisBaru.innerHTML = `
+          <div class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]">
+            <label for="dari-pakan-2" class="font-medium text-[16px]">Dari pakan</label>
+            <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50">
+              <select id="dari-pakan-2" data-peran="dari" class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer">
+                <option value="" selected disabled>Dari pakan</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]">
+            <label for="jumlah-pakan-2" class="font-medium text-[16px]">Jumlah pakan</label>
+            <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50">
+              <input id="jumlah-pakan-2" data-peran="jumlah" type="text" inputmode="decimal" placeholder="Contoh: 1,5" class="flex w-full font-normal text-[16px] placeholder:text-black/50 outline-none" />
+              <span class="font-normal text-[16px]">kg</span>
+            </div>
+          </div>
+          <button type="button" class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap" aria-label="Arah konversi pakan"><iconify-icon icon="bx:transfer" class="text-[24px] text-[#111827]" aria-hidden="true"></iconify-icon></button>
+          <div class="flex flex-col w-full h-fit gap-[5px]">
+            <label for="ke-pakan-2" class="font-medium text-[16px]">Ke pakan</label>
+            <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50">
+              <select id="ke-pakan-2" data-peran="ke" disabled class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed"><option value="" selected disabled>Ke pakan</option></select>
+            </div>
+          </div>`;
+
+        daftarKonversi.appendChild(barisBaru);
+        isiSumber(barisBaru, sumberTerpakai(barisBaru));
+        pasangBaris(barisBaru);
+        tombolTambahBaris.hidden = true;
+      });
+
+      tombolTerapkan.addEventListener("click", () => {
+        const ideal = dataKambing?.ideal?.segar;
+        if (!ideal) return;
+        const hasil = { ...ideal };
+
+        for (const baris of daftarKonversi.children) {
+          const dari = baris.querySelector('[data-peran="dari"]');
+          const jumlahInput = baris.querySelector('[data-peran="jumlah"]');
+          const ke = baris.querySelector('[data-peran="ke"]');
+          const jumlah = nilaiJumlah(jumlahInput);
+
+          if (!dari.value) {
+            dari.setCustomValidity(
+              "Silakan pilih pakan sumber terlebih dahulu.",
+            );
+            dari.reportValidity();
+            return;
+          }
+          dari.setCustomValidity("");
+          if (!jumlahInput.value.trim()) {
+            jumlahInput.setCustomValidity(
+              "Silakan isi jumlah pakan terlebih dahulu.",
+            );
+            jumlahInput.reportValidity();
+            return;
+          }
+          if (!Number.isFinite(jumlah) || jumlah <= 0) {
+            jumlahInput.setCustomValidity(
+              "Jumlah pakan harus lebih besar dari 0.",
+            );
+            jumlahInput.reportValidity();
+            return;
+          }
+          jumlahInput.setCustomValidity("");
+          if (!ke.value) {
+            ke.setCustomValidity("Silakan pilih pakan tujuan terlebih dahulu.");
+            ke.reportValidity();
+            return;
+          }
+          ke.setCustomValidity("");
+          if (jumlah > hasil[dari.value]) {
+            jumlahInput.setCustomValidity(
+              `Jumlah tidak boleh melebihi sisa dosis ${hasil[dari.value].toFixed(2)} kg.`,
+            );
+            jumlahInput.reportValidity();
+            return;
+          }
+
+          const bkPindah = jumlah * fraksiBk[dari.value];
+          hasil[dari.value] -= jumlah;
+          hasil[ke.value] += bkPindah / fraksiBk[ke.value];
+        }
+
+        hasilKonversi.hidden = false;
+        ["silase", "konsentrat", "hijauan"].forEach((pakan) => {
+          document.getElementById(`hasil-konversi-${pakan}`).textContent =
+            `${hasil[pakan].toFixed(2).replace(".", ",")} kg/hari`;
+        });
+      });
+
+      tombolResetKonversi.addEventListener("click", () => {
+        while (daftarKonversi.children.length > 1) {
+          daftarKonversi.lastElementChild.remove();
+        }
+        const baris = daftarKonversi.firstElementChild;
+        const dari = baris.querySelector('[data-peran="dari"]');
+        const jumlah = baris.querySelector('[data-peran="jumlah"]');
+        const ke = baris.querySelector('[data-peran="ke"]');
+        dari.value = "";
+        dari.className = dari.className.replace("text-black", "text-black/50");
+        jumlah.value = "";
+        jumlah.setCustomValidity("");
+        ke.innerHTML = '<option value="" selected disabled>Ke pakan</option>';
+        ke.value = "";
+        ke.disabled = true;
+        ke.className = ke.className.replace("text-black", "text-black/50");
+        hasilKonversi.hidden = true;
+        tombolTambahBaris.hidden = false;
+      });
+    </script>
+    <script>
       tombolResetKonversi.addEventListener("click", () => {
         dariPakan.value = "";
         dariPakan.classList.remove("text-black");
