@@ -487,10 +487,58 @@ function renderIdeal(segar) {
   el.hasilHijauan.textContent = formatKg(segar.hijauan);
 }
 
+function buatDropdownJenis() {
+  const dropdown = document.querySelector("[data-dropdown]");
+  if (!dropdown) return;
+
+  const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+  const menu = dropdown.querySelector("[data-dropdown-menu]");
+  const label = dropdown.querySelector("[data-dropdown-label]");
+  const nilai = dropdown.querySelector("#jenis");
+  const ikon = dropdown.querySelector("[data-dropdown-icon]");
+
+  const tutup = () => {
+    trigger.setAttribute("aria-expanded", "false");
+    menu.classList.add("hidden");
+    ikon.setAttribute("icon", "lucide:chevron-down");
+  };
+
+  trigger.addEventListener("click", () => {
+    const terbuka = trigger.getAttribute("aria-expanded") === "true";
+    trigger.setAttribute("aria-expanded", String(!terbuka));
+    menu.classList.toggle("hidden", terbuka);
+    ikon.setAttribute(
+      "icon",
+      terbuka ? "lucide:chevron-down" : "lucide:chevron-up",
+    );
+  });
+
+  menu.querySelectorAll('[role="option"]').forEach((option) => {
+    option.addEventListener("click", () => {
+      nilai.value = option.dataset.value;
+      label.textContent = option.textContent.trim();
+      label.classList.remove("text-black/50");
+      label.classList.add("text-black");
+      tutup();
+      nilai.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!dropdown.contains(event.target)) tutup();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") tutup();
+  });
+}
+
+buatDropdownJenis();
+
 if (el.tombolHitung && el.umur && el.berat && el.jenis) {
   el.tombolHitung.addEventListener("click", function () {
     const umur = Number(el.umur.value);
-    const berat = Number(el.berat.value);
+    const berat = Number(el.berat.value.trim().replace(",", "."));
     const jenis = el.jenis.value;
 
     if (el.umur.value.trim() === "") {
@@ -499,8 +547,8 @@ if (el.tombolHitung && el.umur && el.berat && el.jenis) {
       return;
     }
 
-    if (!Number.isInteger(umur) || umur < 1) {
-      el.umur.setCustomValidity("Umur harus bilangan bulat positif.");
+    if (!Number.isInteger(umur) || umur < 1 || umur > 40) {
+      el.umur.setCustomValidity("Umur harus bilangan bulat 1 sampai 40 bulan.");
       el.umur.reportValidity();
       return;
     }
@@ -513,8 +561,8 @@ if (el.tombolHitung && el.umur && el.berat && el.jenis) {
       return;
     }
 
-    if (!Number.isFinite(berat) || berat <= 0) {
-      el.berat.setCustomValidity("Berat badan harus lebih dari 0.");
+    if (!Number.isFinite(berat) || berat < 0.1 || berat > 100) {
+      el.berat.setCustomValidity("Berat badan harus antara 0,1 sampai 100 kg.");
       el.berat.reportValidity();
       return;
     }
@@ -545,6 +593,12 @@ if (el.tombolReset && el.umur && el.berat && el.jenis) {
     el.umur.value = "";
     el.berat.value = "";
     el.jenis.value = "";
+    const labelJenis = document.querySelector("[data-dropdown-label]");
+    if (labelJenis) {
+      labelJenis.textContent = "Jenis Kambing";
+      labelJenis.classList.remove("text-black");
+      labelJenis.classList.add("text-black/50");
+    }
     el.umur.setCustomValidity("");
     el.berat.setCustomValidity("");
     el.jenis.setCustomValidity("");

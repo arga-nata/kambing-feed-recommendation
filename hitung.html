@@ -29,7 +29,7 @@
 
       <!-- Isinya -->
       <section
-        class="flex flex-col w-full h-fit items-center justify-center gap-[25px] p-[25px]"
+        class="flex flex-col w-full h-fit items-start justify-center gap-[25px] p-[25px]"
       >
         <!-- Tombol Kembali -->
         <div class="flex w-full h-fit items-center gap-[10px]">
@@ -43,7 +43,7 @@
               class="text-[24px] text-black"
               aria-hidden="true"
             ></iconify-icon>
-            <span class="font-medium text-[16px] text-[#111827]">
+            <span class="font-medium text-[16px] text-app-text">
               Kembali
             </span>
           </a>
@@ -53,7 +53,7 @@
         <header
           class="flex flex-col w-full h-fit items-baseline gap-[5px] p-[10px]"
         >
-          <h1 class="font-semibold text-[24px] text-[#111827]">
+          <h1 class="font-semibold text-[24px] text-app-text">
             Kebutuhan Pakan Ideal
           </h1>
 
@@ -65,182 +65,134 @@
         <!-- Garis -->
         <hr class="w-full h-px border-0 bg-black/25" />
 
-        <!-- Output 3 jenis pakan -->
-        <section class="flex w-full h-fit items-baseline gap-[30px] p-[10px]">
-          <!-- Silase -->
-          <article
-            class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-          >
-            <h2 class="font-medium text-[24px]">Silase</h2>
+        <section class="flex w-full gap-[20px] p-[10px]">
+          <div class="flex w-1/2 flex-col gap-[15px]">
+            <article class="flex h-[100px] w-full items-center gap-[10px] rounded-[10px] p-[10px]">
+              <img src="assets/goat.webp" alt="Jenis kambing" class="h-[80px] w-[80px] rounded-full object-cover" />
+              <div class="flex flex-1 flex-col gap-[5px]">
+                <h2 class="font-medium text-[20px]">Jenis Kambing ≈ <span id="ringkasan-jenis">-</span></h2>
+                <p class="font-normal text-[14px]">Informasi jenis kambing yang digunakan dalam perhitungan.</p>
+              </div>
+            </article>
+            <article class="flex h-[100px] w-full items-center gap-[10px] rounded-[10px] p-[10px]">
+              <img src="assets/goat.webp" alt="Berat badan kambing" class="h-[80px] w-[80px] rounded-full object-cover" />
+              <div class="flex flex-1 flex-col gap-[5px]">
+                <h2 class="font-medium text-[20px]">Berat Badan ≈ <span id="ringkasan-berat">-</span> kg</h2>
+                <p class="font-normal text-[14px]">Informasi berat badan kambing yang digunakan dalam perhitungan.</p>
+              </div>
+            </article>
+            <article class="flex h-[100px] w-full items-center gap-[10px] rounded-[10px] p-[10px]">
+              <img src="assets/goat.webp" alt="Umur kambing" class="h-[80px] w-[80px] rounded-full object-cover" />
+              <div class="flex flex-1 flex-col gap-[5px]">
+                <h2 class="font-medium text-[20px]">Umur Kambing ≈ <span id="ringkasan-umur">-</span> bulan</h2>
+                <p class="font-normal text-[14px]">Informasi umur kambing yang digunakan dalam perhitungan.</p>
+              </div>
+            </article>
+          </div>
 
-            <!-- Garis -->
-            <hr class="w-full h-px border-0 bg-black/25" />
-
-            <div
-              class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
-            >
-              <img
-                src="assets/silase.webp"
-                alt="Silase"
-                class="w-[150px] h-[150px] object-cover rounded-full"
-              />
-
-              <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
-                Hijauan yang difermentasi agar lebih awet sebagai pakan kambing.
-              </p>
-            </div>
-
-            <hr class="w-full h-px border-0 bg-black/25" />
-
-            <p
-              id="hasil-silase"
-              class="w-full font-normal text-[16px] text-center"
-            >
-              -
-            </p>
-          </article>
-
-          <!-- Konsentrat -->
-          <article
-            class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-          >
-            <!-- Judul -->
-            <h2 class="font-medium text-[24px]">Konsentrat</h2>
-            <!-- Garis -->
-            <hr class="w-full h-px border-0 bg-black/25" />
-            <div
-              class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
-            >
-              <!-- Gambar -->
-              <img
-                src="assets/konsentrat.webp"
-                alt="Konsentrat"
-                class="w-[150px] h-[150px] object-cover rounded-full"
-              />
-              <!-- Deskripsi -->
-              <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
-                Pakan bernutrisi padat untuk memenuhi kebutuhan energi dan
-                protein.
-              </p>
-            </div>
-
-            <!-- Garis -->
-            <hr class="w-full h-px border-0 bg-black/25" />
-            <!-- Hasil -->
-            <p
-              id="hasil-konsentrat"
-              class="w-full font-normal text-[16px] text-center"
-            >
-              -
-            </p>
-          </article>
-
-          <!-- Hijauan segar -->
-          <article
-            class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-          >
-            <h2 class="font-medium text-[24px]">Hijauan segar</h2>
-            <hr class="w-full h-px border-0 bg-black/25" />
-            <div
-              class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
-            >
-              <img
-                src="assets/hijauan.webp"
-                alt="Hijauan segar"
-                class="w-[150px] h-[150px] object-cover rounded-full"
-              />
-              <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
-                Daun, rumput, dan ranting muda yang diberikan langsung ke
-                kambing.
-              </p>
-            </div>
-            <hr class="w-full h-px border-0 bg-black/25" />
-            <p
-              id="hasil-hijauan"
-              class="w-full font-normal text-[16px] text-center"
-            >
-              -
-            </p>
-          </article>
+          <!-- Output 3 jenis pakan -->
+          <section class="flex w-1/2 h-[330px] flex-col justify-center gap-[15px] p-0">
+            <article class="flex w-full h-[100px] items-center gap-[10px] rounded-[10px] p-[10px]">
+              <img src="assets/silase.webp" alt="Silase" class="h-[80px] w-[80px] rounded-full object-cover" />
+              <div class="flex flex-1 flex-col gap-[5px]">
+                <h2 class="font-medium text-[20px]">Silase ≈ <span id="hasil-silase">-</span></h2>
+                <p class="font-normal text-[14px]">Hijauan yang difermentasi agar lebih awet sebagai pakan kambing.</p>
+              </div>
+            </article>
+            <article class="flex w-full h-[100px] items-center gap-[10px] rounded-[10px] p-[10px]">
+              <img src="assets/konsentrat.webp" alt="Konsentrat" class="h-[80px] w-[80px] rounded-full object-cover" />
+              <div class="flex flex-1 flex-col gap-[5px]">
+                <h2 class="font-medium text-[20px]">Konsentrat ≈ <span id="hasil-konsentrat">-</span></h2>
+                <p class="font-normal text-[14px]">Pakan bernutrisi padat untuk memenuhi kebutuhan energi dan protein.</p>
+              </div>
+            </article>
+            <article class="flex w-full h-[100px] items-center gap-[10px] rounded-[10px] p-[10px]">
+              <img src="assets/hijauan.webp" alt="Hijauan segar" class="h-[80px] w-[80px] rounded-full object-cover" />
+              <div class="flex flex-1 flex-col gap-[5px]">
+                <h2 class="font-medium text-[20px]">Hijauan Segar ≈ <span id="hasil-hijauan">-</span></h2>
+                <p class="font-normal text-[14px]">Daun, rumput, dan ranting muda yang diberikan langsung ke kambing.</p>
+              </div>
+            </article>
+          </section>
         </section>
 
         <!-- Konversi Dosis Pakan Buka -->
         <section
-          class="flex w-full h-fit items-center justify-between p-[10px]"
+          class="flex w-full h-[76px] items-center justify-between gap-[10px] p-[10px]"
         >
-          <div class="flex flex-col w-fit h-fit items-start gap-[5px]">
-            <!-- Judul -->
-            <h2 class="font-semibold text-[24px] text-[#111827]">
+          <div class="flex flex-col flex-1 h-fit items-start gap-[5px]">
+            <h2 class="font-semibold text-[24px] text-app-text">
               Konversi Dosis Pakan
             </h2>
-            <!-- Deskripsi -->
             <p class="font-normal text-[16px]">
               Pilih pakan, jumlah yang dikonversi, dan pakan tujuannya.
             </p>
           </div>
-          <!-- Tombol buka -->
           <button
             type="button"
             id="tombol-konversi"
-            class="flex w-full max-w-[200px] items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-[#111827]"
+            class="flex w-[150px] min-w-[150px] h-[56px] items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-app-primary"
           >
             <iconify-icon
-              icon="bx:window-open"
+              icon="lucide:app-window-plus"
               class="text-[24px]"
+              data-konversi-icon
             ></iconify-icon>
-            <span class="font-medium text-[16px]">Buka</span>
+            <span class="font-medium text-[16px] text-app-text">Buka</span>
           </button>
         </section>
 
         <!-- Garis -->
         <hr class="w-full h-px border-0 bg-black/25" />
 
-        <div
-          id="panel-konversi"
-          class="flex flex-col w-full gap-[20px] p-[10px]"
-          hidden
-        >
+        <div id="panel-konversi" class="flex flex-col w-full gap-[25px]" hidden>
           <div
             id="daftar-konversi"
             class="flex flex-col w-full h-fit gap-[20px]"
           >
             <div
-              class="flex w-full h-fit items-end gap-[20px]"
+              class="flex w-full h-[75px] items-end gap-[20px]"
               data-baris-konversi
             >
               <!-- Dari pakan -->
               <div
-                class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
+                class="flex flex-col w-full max-w-[410px] min-w-[150px] h-fit items-start gap-[5px]"
               >
                 <label for="dari-pakan" class="font-medium text-[16px]">
                   Dari pakan
                 </label>
                 <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
+                  class="relative flex w-full h-fit flex-col overflow-hidden rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-1 focus-within:outline-black/50"
+                  data-dropdown
                 >
-                  <select
-                    id="dari-pakan"
-                    data-peran="dari"
-                    class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer outline-none"
-                  >
+                  <select id="dari-pakan" data-peran="dari" class="hidden">
                     <option value="" selected disabled>Dari pakan</option>
                     <option value="silase">Silase</option>
                     <option value="konsentrat">Konsentrat</option>
                     <option value="hijauan">Hijauan segar</option>
                   </select>
+                  <button type="button" class="flex w-full h-fit items-center justify-between p-[15px] cursor-pointer outline-none" aria-haspopup="listbox" aria-expanded="false" data-dropdown-trigger>
+                    <span class="font-normal text-[16px] text-black/50" data-dropdown-label>Pilih pakan</span>
+                    <iconify-icon icon="lucide:chevron-down" class="text-[24px] text-black/50" aria-hidden="true" data-dropdown-icon></iconify-icon>
+                  </button>
+                  <div class="hidden w-full overflow-hidden bg-white border-t border-black/25" role="listbox" data-dropdown-menu>
+                    <button type="button" class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer" role="option" data-value="silase">Silase</button>
+                    <button type="button" class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer" role="option" data-value="konsentrat">Konsentrat</button>
+                    <button type="button" class="flex w-full h-[49px] items-center px-[15px] text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer" role="option" data-value="hijauan">Hijauan segar</button>
+                  </div>
                 </div>
               </div>
 
               <!-- Jumlah -->
               <div
-                class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]"
+                class="flex flex-col w-full max-w-[410px] min-w-[150px] h-fit items-start gap-[5px]"
               >
                 <label
                   id="label-jumlah-pakan"
                   for="jumlah-pakan"
                   class="font-medium text-[16px]"
                 >
-                  Jumlah pakan
+                  Jumlah Pakan
                 </label>
                 <div
                   class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
@@ -266,30 +218,39 @@
               >
                 <iconify-icon
                   icon="bx:transfer"
-                  class="text-[24px] text-[#111827]"
+                  class="text-[24px] text-app-text"
                   aria-hidden="true"
                 ></iconify-icon>
               </button>
 
               <!-- Ke pakan -->
-              <div class="flex flex-col w-full h-fit gap-[5px]">
+              <div class="flex flex-col w-full max-w-[410px] min-w-[150px] h-fit gap-[5px]">
                 <label for="ke-pakan" class="font-medium text-[16px]">
                   Ke pakan
                 </label>
 
                 <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
+                  class="relative flex w-full h-fit flex-col overflow-hidden rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-1 focus-within:outline-black/50"
+                  data-dropdown
                 >
-                  <select
-                    id="ke-pakan"
-                    data-peran="ke"
-                    class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed outline-none"
-                    disabled
-                  >
+                  <select id="ke-pakan" data-peran="ke" class="hidden" disabled>
                     <option value="" selected disabled>Ke pakan</option>
                   </select>
+                  <button type="button" class="flex w-full h-fit items-center justify-between p-[15px] cursor-not-allowed outline-none" aria-haspopup="listbox" aria-expanded="false" data-dropdown-trigger disabled>
+                    <span class="font-normal text-[16px] text-black/50" data-dropdown-label>Pilih pakan</span>
+                    <iconify-icon icon="lucide:chevron-down" class="text-[24px] text-black/50" aria-hidden="true" data-dropdown-icon></iconify-icon>
+                  </button>
+                  <div class="hidden w-full overflow-hidden bg-white border-t border-black/25" role="listbox" data-dropdown-menu></div>
                 </div>
               </div>
+              <button
+                type="button"
+                class="flex w-[56px] min-w-[50px] h-[56px] items-center justify-center p-[15px] rounded-[10px] border border-dashed border-app-primary"
+                aria-label="Hapus baris konversi"
+                data-hapus-baris
+              >
+                <iconify-icon icon="lucide:trash-2" class="text-[24px] text-app-text" aria-hidden="true"></iconify-icon>
+              </button>
             </div>
           </div>
 
@@ -297,7 +258,7 @@
           <button
             type="button"
             id="tombol-tambah-baris"
-            class="flex w-full h-fit items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-black/80"
+            class="flex w-full h-[51px] items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-app-primary"
           >
             <span class="font-medium text-[16px] text-black/80 cursor-pointer">
               Tambah Konversi
@@ -305,12 +266,12 @@
           </button>
 
           <!-- Frame tombol -->
-          <div class="flex w-full h-fit items-center gap-[20px]">
+          <div class="flex w-full h-[56px] items-center justify-end gap-[20px]">
             <!-- Tombol hitung -->
             <button
               type="button"
               id="tombol-terapkan"
-              class="flex w-full h-fit items-center justify-center gap-[10px] p-[15px] rounded-[10px] bg-[#111827] shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
+              class="flex w-[150px] min-w-[150px] h-[54px] items-center justify-center gap-[10px] p-[15px] rounded-[10px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
             >
               <iconify-icon
                 icon="hugeicons:calculate"
@@ -324,117 +285,59 @@
             <button
               type="button"
               id="tombol-reset-konversi"
-              class="flex w-full h-fit items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-[#111827] cursor-pointer"
+              class="flex w-[150px] min-w-[150px] h-[56px] items-center justify-center gap-[10px] p-[15px] rounded-[10px] border border-dashed border-app-primary cursor-pointer"
             >
               <iconify-icon
                 icon="bx:reset"
-                class="text-[24px] text-[#111827]"
+                class="text-[24px] text-app-text"
                 aria-hidden="true"
               ></iconify-icon>
-              <span class="font-medium text-[16px] text-[#111827]">Reset</span>
+              <span class="font-medium text-[16px] text-app-text">Reset</span>
             </button>
           </div>
 
-          <div id="hasil-konversi" hidden>
+          <div
+            id="hasil-konversi"
+            class="opacity-0 transition-opacity duration-300"
+          >
+            <header class="flex flex-col w-full h-fit gap-[5px] p-[10px]">
+              <h2 class="font-semibold text-[24px] text-app-text">
+                Hasil Penyesuaian Dosis
+              </h2>
+              <p class="font-normal text-[16px]">
+                Hasil pakan setelah dilakukan penyesuaian dosis.
+              </p>
+            </header>
+            <hr class="w-full h-px border-0 bg-black/25" />
             <!-- Output 3 jenis pakan -->
             <section
-              class="flex w-full h-fit items-baseline gap-[30px] p-[10px]"
+              class="flex w-full h-[100px] items-center gap-[15px] p-0"
             >
               <!-- Silase -->
-              <article
-                class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-              >
-                <h2 class="font-medium text-[24px]">Silase</h2>
-
-                <!-- Garis -->
-                <hr class="w-full h-px border-0 bg-black/25" />
-
-                <div
-                  class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
-                >
-                  <img
-                    src="assets/silase.webp"
-                    alt="Silase"
-                    class="w-[150px] h-[150px] object-cover rounded-full"
-                  />
-
-                  <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
-                    Hijauan yang difermentasi agar lebih awet sebagai pakan
-                    kambing.
-                  </p>
+              <article class="flex flex-1 h-[100px] items-center gap-[10px] rounded-[10px] p-[10px]">
+                <img src="assets/silase.webp" alt="Silase" class="h-[80px] w-[80px] rounded-full object-cover" />
+                <div class="flex flex-1 flex-col gap-[5px]">
+                  <h2 class="font-medium text-[20px]">Silase ≈ <span id="hasil-konversi-silase">-</span></h2>
+                  <p class="font-normal text-[14px]">Hijauan yang difermentasi agar lebih awet sebagai pakan kambing.</p>
                 </div>
-
-                <hr class="w-full h-px border-0 bg-black/25" />
-
-                <p
-                  id="hasil-konversi-silase"
-                  class="w-full font-normal text-[16px] text-center"
-                >
-                  -
-                </p>
               </article>
 
               <!-- Konsentrat -->
-              <article
-                class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-              >
-                <!-- Judul -->
-                <h2 class="font-medium text-[24px]">Konsentrat</h2>
-                <!-- Garis -->
-                <hr class="w-full h-px border-0 bg-black/25" />
-                <div
-                  class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
-                >
-                  <!-- Gambar -->
-                  <img
-                    src="assets/konsentrat.webp"
-                    alt="Konsentrat"
-                    class="w-[150px] h-[150px] object-cover rounded-full"
-                  />
-                  <!-- Deskripsi -->
-                  <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
-                    Pakan bernutrisi padat untuk memenuhi kebutuhan energi dan
-                    protein.
-                  </p>
+              <article class="flex flex-1 h-[100px] items-center gap-[10px] rounded-[10px] p-[10px]">
+                <img src="assets/konsentrat.webp" alt="Konsentrat" class="h-[80px] w-[80px] rounded-full object-cover" />
+                <div class="flex flex-1 flex-col gap-[5px]">
+                  <h2 class="font-medium text-[20px]">Konsentrat ≈ <span id="hasil-konversi-konsentrat">-</span></h2>
+                  <p class="font-normal text-[14px]">Pakan bernutrisi padat untuk memenuhi kebutuhan energi dan protein.</p>
                 </div>
-
-                <!-- Garis -->
-                <hr class="w-full h-px border-0 bg-black/25" />
-                <!-- Hasil -->
-                <p
-                  id="hasil-konversi-konsentrat"
-                  class="w-full font-normal text-[16px] text-center"
-                >
-                  -
-                </p>
               </article>
 
               <!-- Hijauan segar -->
-              <article
-                class="flex flex-col w-fit h-fit items-center justify-center gap-[10px] p-[10px] bg-[#f4f5f7] rounded-[10px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-              >
-                <h2 class="font-medium text-[24px]">Hijauan segar</h2>
-                <hr class="w-full h-px border-0 bg-black/25" />
-                <div
-                  class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px]"
-                >
-                  <img
-                    src="assets/hijauan.webp"
-                    alt="Hijauan segar"
-                    class="w-[150px] h-[150px] object-cover rounded-full"
-                  />
-                  <p class="w-full max-w-[150px] h-fit font-normal text-[14px]">
-                    Daun, rumput, dan ranting muda yang diberikan langsung ke
-                    kambing.
-                  </p>
+              <article class="flex flex-1 h-[100px] items-center gap-[10px] rounded-[10px] p-[10px]">
+                <img src="assets/hijauan.webp" alt="Hijauan segar" class="h-[80px] w-[80px] rounded-full object-cover" />
+                <div class="flex flex-1 flex-col gap-[5px]">
+                  <h2 class="font-medium text-[20px]">Hijauan segar ≈ <span id="hasil-konversi-hijauan">-</span></h2>
+                  <p class="font-normal text-[14px]">Daun, rumput, dan ranting muda yang diberikan langsung ke kambing.</p>
                 </div>
-                <hr class="w-full h-px border-0 bg-black/25" />
-                <p
-                  id="hasil-konversi-hijauan"
-                  class="w-full font-normal text-[16px] text-center"
-                >
-                  -
-                </p>
               </article>
             </section>
           </div>
@@ -461,6 +364,46 @@
         ],
       };
 
+      document.querySelectorAll("[data-dropdown]").forEach((dropdown) => {
+        const select = dropdown.querySelector("select");
+        const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+        const label = dropdown.querySelector("[data-dropdown-label]");
+        const menu = dropdown.querySelector("[data-dropdown-menu]");
+        const ikon = dropdown.querySelector("[data-dropdown-icon]");
+
+        const tutupDropdown = () => {
+          menu.classList.add("hidden");
+          trigger.setAttribute("aria-expanded", "false");
+          ikon?.setAttribute("icon", "lucide:chevron-down");
+        };
+
+        trigger.addEventListener("click", () => {
+          const terbuka = !menu.classList.contains("hidden");
+          menu.classList.toggle("hidden", terbuka);
+          trigger.setAttribute("aria-expanded", String(!terbuka));
+          ikon?.setAttribute(
+            "icon",
+            terbuka ? "lucide:chevron-down" : "lucide:chevron-up",
+          );
+        });
+        menu.addEventListener("click", (event) => {
+          const option = event.target.closest("[data-value]");
+          if (!option) return;
+          select.value = option.dataset.value;
+          label.textContent = option.textContent;
+          label.classList.remove("text-black/50");
+          label.classList.add("text-black");
+          tutupDropdown();
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        document.addEventListener("click", (event) => {
+          if (!dropdown.contains(event.target)) tutupDropdown();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") tutupDropdown();
+        });
+      });
+
       function isiTujuan(baris) {
         const dari = baris.querySelector('[data-peran="dari"]');
         const ke = baris.querySelector('[data-peran="ke"]');
@@ -469,6 +412,13 @@
 
         if (!dari.value) {
           ke.disabled = true;
+          const dropdown = baris.querySelector('[data-peran="ke"]')?.closest("[data-dropdown]");
+          const trigger = dropdown?.querySelector("[data-dropdown-trigger]");
+          const menu = dropdown?.querySelector("[data-dropdown-menu]");
+          trigger.disabled = true;
+          trigger.classList.add("cursor-not-allowed");
+          trigger.classList.remove("cursor-pointer");
+          menu.innerHTML = "";
           return;
         }
 
@@ -477,6 +427,21 @@
         }
 
         ke.disabled = false;
+        const dropdown = baris.querySelector('[data-peran="ke"]')?.closest("[data-dropdown]");
+        const trigger = dropdown?.querySelector("[data-dropdown-trigger]");
+        const menu = dropdown?.querySelector("[data-dropdown-menu]");
+        if (trigger && menu) {
+          trigger.disabled = false;
+          trigger.classList.remove("cursor-not-allowed");
+          trigger.classList.add("cursor-pointer");
+          menu.innerHTML = [...ke.options]
+            .filter((option) => option.value)
+            .map(
+              (option) =>
+                `<button type="button" class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer" role="option" data-value="${option.value}">${option.textContent}</button>`,
+            )
+            .join("");
+        }
       }
 
       dariPakan.addEventListener("change", (event) => {
@@ -509,14 +474,27 @@
     <script>
       const panelKonversi = document.getElementById("panel-konversi");
       const tombolKonversi = document.getElementById("tombol-konversi");
+      const ikonKonversi = tombolKonversi.querySelector("[data-konversi-icon]");
 
       tombolKonversi.addEventListener("click", () => {
         const terbuka = panelKonversi.hidden;
 
         panelKonversi.hidden = !terbuka;
+
+        if (terbuka) {
+          panelKonversi.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+
         tombolKonversi.querySelector("span").textContent = terbuka
           ? "Tutup"
           : "Buka";
+        ikonKonversi.setAttribute(
+          "icon",
+          terbuka ? "lucide:app-window-minus" : "lucide:app-window-plus",
+        );
       });
     </script>
     <script>
@@ -581,6 +559,12 @@
         const dari = baris.querySelector('[data-peran="dari"]');
         const jumlah = baris.querySelector('[data-peran="jumlah"]');
         const ke = baris.querySelector('[data-peran="ke"]');
+        const hapus = baris.querySelector("[data-hapus-baris]");
+
+        hapus?.addEventListener("click", () => {
+          baris.remove();
+          tombolTambahBaris.hidden = false;
+        });
 
         dari.addEventListener("change", () => {
           isiTujuanBaris(baris);
@@ -611,10 +595,10 @@
         if (daftarKonversi.children.length >= 2) return;
 
         const barisBaru = document.createElement("div");
-        barisBaru.className = "flex w-full h-fit items-end gap-[20px]";
+        barisBaru.className = "flex w-full h-[75px] items-end gap-[20px]";
         barisBaru.dataset.barisKonversi = "";
         barisBaru.innerHTML = `
-          <div class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]">
+          <div class="flex flex-col w-full max-w-[410px] min-w-[150px] h-fit items-start gap-[5px]">
             <label for="dari-pakan-2" class="font-medium text-[16px]">Dari pakan</label>
             <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50">
               <select id="dari-pakan-2" data-peran="dari" class="flex w-full font-normal text-[16px] text-black/50 cursor-pointer">
@@ -622,25 +606,29 @@
               </select>
             </div>
           </div>
-          <div class="flex flex-col w-full max-w-[500px] h-fit items-start gap-[5px]">
-            <label for="jumlah-pakan-2" class="font-medium text-[16px]">Jumlah pakan</label>
+          <div class="flex flex-col w-full max-w-[410px] min-w-[150px] h-fit items-start gap-[5px]">
+            <label for="jumlah-pakan-2" class="font-medium text-[16px]">Jumlah Pakan</label>
             <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50">
               <input id="jumlah-pakan-2" data-peran="jumlah" type="text" inputmode="decimal" placeholder="Contoh: 1,5" class="flex w-full font-normal text-[16px] placeholder:text-black/50 outline-none" />
               <span class="font-normal text-[16px]">kg</span>
             </div>
           </div>
-          <button type="button" class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap" aria-label="Arah konversi pakan"><iconify-icon icon="bx:transfer" class="text-[24px] text-[#111827]" aria-hidden="true"></iconify-icon></button>
-          <div class="flex flex-col w-full h-fit gap-[5px]">
+          <button type="button" class="flex w-fit h-fit items-center justify-center gap-[10px] p-[10px] rounded-[10px] whitespace-nowrap" aria-label="Arah konversi pakan"><iconify-icon icon="bx:transfer" class="text-[24px] text-app-text" aria-hidden="true"></iconify-icon></button>
+          <div class="flex flex-col w-full max-w-[410px] min-w-[150px] h-fit gap-[5px]">
             <label for="ke-pakan-2" class="font-medium text-[16px]">Ke pakan</label>
             <div class="flex w-full h-fit items-center justify-between p-[15px] rounded-[10px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50">
               <select id="ke-pakan-2" data-peran="ke" disabled class="flex w-full font-normal text-[16px] text-black/50 cursor-not-allowed"><option value="" selected disabled>Ke pakan</option></select>
             </div>
-          </div>`;
+          </div>
+          <button type="button" class="flex w-[56px] min-w-[50px] h-[56px] items-center justify-center p-[15px] rounded-[10px] border border-dashed border-app-primary" aria-label="Hapus baris konversi" data-hapus-baris><iconify-icon icon="lucide:trash-2" class="text-[24px] text-app-text" aria-hidden="true"></iconify-icon></button>`;
 
         daftarKonversi.appendChild(barisBaru);
         isiSumber(barisBaru, sumberTerpakai(barisBaru));
         pasangBaris(barisBaru);
-        tombolTambahBaris.hidden = true;
+        tombolTambahBaris.hidden = daftarKonversi.children.length >= 2;
+        requestAnimationFrame(() => {
+          barisBaru.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
       });
 
       tombolTerapkan.addEventListener("click", () => {
@@ -671,7 +659,7 @@
           }
           if (!Number.isFinite(jumlah) || jumlah <= 0) {
             jumlahInput.setCustomValidity(
-              "Jumlah pakan harus lebih besar dari 0.",
+              "Jumlah Pakan harus lebih besar dari 0.",
             );
             jumlahInput.reportValidity();
             return;
@@ -697,6 +685,16 @@
         }
 
         hasilKonversi.hidden = false;
+        requestAnimationFrame(() => {
+          hasilKonversi.classList.remove("opacity-0");
+          hasilKonversi.classList.add("opacity-100");
+        });
+
+        hasilKonversi.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+
         ["silase", "konsentrat", "hijauan"].forEach((pakan) => {
           document.getElementById(`hasil-konversi-${pakan}`).textContent =
             `${hasil[pakan].toFixed(2).replace(".", ",")} kg/hari`;
@@ -708,6 +706,15 @@
           daftarKonversi.lastElementChild.remove();
         }
         const baris = daftarKonversi.firstElementChild;
+        if (!baris) {
+          hasilKonversi.classList.remove("opacity-100");
+          hasilKonversi.classList.add("opacity-0");
+          setTimeout(() => {
+            hasilKonversi.hidden = true;
+          }, 300);
+          tombolTambahBaris.hidden = false;
+          return;
+        }
         const dari = baris.querySelector('[data-peran="dari"]');
         const jumlah = baris.querySelector('[data-peran="jumlah"]');
         const ke = baris.querySelector('[data-peran="ke"]');
@@ -719,27 +726,46 @@
         ke.value = "";
         ke.disabled = true;
         ke.className = ke.className.replace("text-black", "text-black/50");
-        hasilKonversi.hidden = true;
+
+        baris.querySelectorAll("[data-dropdown]").forEach((dropdown) => {
+          const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+          const label = dropdown.querySelector("[data-dropdown-label]");
+          const menu = dropdown.querySelector("[data-dropdown-menu]");
+          const select = dropdown.querySelector("select");
+          label.textContent = "Pilih pakan";
+          label.classList.remove("text-black");
+          label.classList.add("text-black/50");
+          menu.innerHTML = "";
+          menu.classList.add("hidden");
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.querySelector("[data-dropdown-icon]")?.setAttribute("icon", "lucide:chevron-down");
+          if (select.id === "dari-pakan") {
+            trigger.disabled = false;
+            trigger.classList.add("cursor-pointer");
+            trigger.classList.remove("cursor-not-allowed");
+            menu.innerHTML = [...select.options]
+              .filter((option) => option.value)
+              .map(
+                (option) =>
+                  `<button type="button" class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer" role="option" data-value="${option.value}">${option.textContent}</button>`,
+              )
+              .join("");
+          }
+          if (select.id === "ke-pakan") {
+            trigger.disabled = true;
+            trigger.classList.add("cursor-not-allowed");
+            trigger.classList.remove("cursor-pointer");
+          }
+        });
+
+        hasilKonversi.classList.remove("opacity-100");
+        hasilKonversi.classList.add("opacity-0");
+
+        setTimeout(() => {
+          hasilKonversi.hidden = true;
+        }, 300);
+
         tombolTambahBaris.hidden = false;
-      });
-    </script>
-    <script>
-      tombolResetKonversi.addEventListener("click", () => {
-        dariPakan.value = "";
-        dariPakan.classList.remove("text-black");
-        dariPakan.classList.add("text-black/50");
-
-        jumlahPakan.value = "";
-        jumlahPakan.setCustomValidity("");
-
-        kePakan.innerHTML =
-          '<option value="" selected disabled>Ke pakan</option>';
-        kePakan.disabled = true;
-        kePakan.classList.remove("text-black", "cursor-pointer");
-        kePakan.classList.add("text-black/50", "cursor-not-allowed");
-        kePakan.setCustomValidity("");
-
-        hasilKonversi.hidden = true;
       });
     </script>
     <script>
@@ -763,9 +789,12 @@
           });
         });
     </script>
-    <!-- <script src="script.js"></script> -->
     <script>
       const data = JSON.parse(localStorage.getItem("dataKambing"));
+
+      document.getElementById("ringkasan-jenis").textContent = data?.jenis || "-";
+      document.getElementById("ringkasan-berat").textContent = data?.berat || "-";
+      document.getElementById("ringkasan-umur").textContent = data?.umur || "-";
 
       if (data?.ideal?.segar) {
         document.getElementById("hasil-silase").textContent =
