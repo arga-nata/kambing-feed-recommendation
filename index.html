@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rekomendasi Pakan Kambing</title>
+    <title>Lorem Ipsum</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,23 +21,29 @@
   </head>
 
   <body>
+    <!-- Frame utama Figma -->
     <main class="flex flex-col w-full h-fit items-center justify-center">
+      <!-- Navbar -->
       <div id="navbar"></div>
 
+      <!-- Section utama -->
       <section
-        class="flex flex-col w-fit h-fit items-center justify-center gap-[20px] p-[20px]"
+        class="flex flex-col w-full h-fit items-center justify-center gap-[20px] p-[20px]"
       >
         <section
-          class="flex w-full h-fit items-start justify-center gap-[20px] p-[20px]"
+          class="flex w-full h-fit items-start justify-center gap-[20px]"
         >
-          <div class="flex flex-col w-fit h-fit items-center gap-[20px]">
+          <!-- Input form -->
+          <div
+            class="flex flex-col w-full max-w-[500px] h-fit items-center gap-[20px]"
+          >
+            <!-- Foto kambing -->
             <img
               id="gambar-kambing"
               src="assets/goat.webp"
               alt="Ilustrasi kambing"
-              class="w-[250px] h-[200px] object-cover drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              class="w-[250px] h-[200px] object-cover"
             />
-
             <div
               class="flex flex-col max-w-[500px] w-full h-fit items-center justify-center gap-[25px] p-[25px] bg-app-surface rounded-[20px] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
             >
@@ -45,7 +51,7 @@
               <div class="flex flex-col w-full h-fit gap-[5px]">
                 <label for="umur" class="font-medium text-[16px]">Umur</label>
                 <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-1 focus-within:outline-black/50"
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
                 >
                   <input
                     id="umur"
@@ -66,7 +72,7 @@
                   >Berat badan</label
                 >
                 <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-1 focus-within:outline-black/50"
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
                 >
                   <input
                     id="berat"
@@ -74,7 +80,7 @@
                     inputmode="decimal"
                     min="0.1"
                     max="100"
-                    placeholder="Contoh: 40"
+                    placeholder="Contoh: 35,5"
                     class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
                   />
                   <span class="font-normal text-[16px]">kg</span>
@@ -85,7 +91,7 @@
               <div class="flex flex-col w-full h-fit gap-[5px]">
                 <label for="jenis" class="font-medium text-[16px]">Jenis</label>
                 <div
-                  class="relative flex w-full h-fit flex-col overflow-hidden rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-1 focus-within:outline-black/50"
+                  class="relative flex w-full h-fit flex-col overflow-hidden rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
                   data-dropdown
                 >
                   <input type="hidden" id="jenis" value="" />
@@ -140,10 +146,12 @@
                   </div>
                 </div>
               </div>
+
+              <!-- Hitung -->
               <button
                 type="button"
                 id="tombol-hitung"
-                class="flex w-full h-fit items-center justify-center gap-[10px] px-[15px] py-[15px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
+                class="flex w-full min-w-[150px] h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
               >
                 <iconify-icon
                   icon="lucide:calculator"
@@ -169,7 +177,7 @@
 
           document.querySelectorAll("[data-nav]").forEach((link) => {
             const aktif =
-              (link.dataset.nav === "app" &&
+              (link.dataset.nav === "home" &&
                 ["index.html", "hitung.html"].includes(halaman)) ||
               (link.dataset.nav === "history" && halaman === "history.html") ||
               (link.dataset.nav === "about" && halaman === "about.html");
