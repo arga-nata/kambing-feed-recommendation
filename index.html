@@ -26,145 +26,222 @@
       <!-- Navbar -->
       <div id="navbar"></div>
 
-      <!-- Section utama -->
+      <!-- Section Utama -->
       <section
-        class="flex flex-col w-full h-fit items-center justify-center gap-[20px] p-[20px]"
+        class="relative flex w-full min-h-[calc(100vh-72px)] items-center justify-center gap-[20px] p-[20px] bg-cover bg-center bg-[image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('/assets/background.jpg')]"
       >
-        <section
-          class="flex w-full h-fit items-start justify-center gap-[20px]"
+        <!-- Teks di Kirinya Index (WIP)  -->
+        <div
+          class="flex flex-1 h-full flex-col items-start justify-center gap-[20px] p-[10px]"
         >
-          <!-- Input form -->
-          <div
-            class="flex flex-col w-full max-w-[500px] h-fit items-center gap-[20px]"
+          <!-- Lorem Ipsum Dolor Sit Amet -->
+          <div class="flex flex-col w-fit h-fit items-start">
+            <h1
+              class="font-semibold text-[32px] text-white text-center drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+            >
+              Lorem Ipsum Dolor Sit Amet
+            </h1>
+
+            <!-- "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet,
+              consectetur, adipisci velit..." -->
+            <p
+              class="font-normal text-[16px] text-white text-start drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+            >
+              "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet,
+              consectetur, adipisci velit..."
+            </p>
+          </div>
+
+          <!-- Tombol Lihat selengkapnya -->
+          <button
+            type="button"
+            id="tombol-selengkapnya"
+            class="flex w-fit min-w-[150px] h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
           >
-            <!-- Foto kambing -->
+            <iconify-icon
+              icon="lucide:arrow-big-down-dash"
+              class="text-[24px] text-white"
+              aria-hidden="true"
+            ></iconify-icon>
+            <span class="font-medium text-[16px] text-white">
+              Lorem Ipsum
+            </span>
+          </button>
+        </div>
+
+        <!-- Frame Input Form -->
+        <div
+          class="flex flex-col w-full h-fit max-w-[500px] shrink-0 items-center"
+        >
+          <!-- Foto Kambing -->
+          <div
+            class="flex w-full h-fit items-center justify-center rounded-t-[20px] bg-black/25"
+          >
             <img
               id="gambar-kambing"
               src="assets/goat.webp"
               alt="Ilustrasi kambing"
               class="w-[250px] h-[200px] object-cover"
             />
-            <div
-              class="flex flex-col max-w-[500px] w-full h-fit items-center justify-center gap-[25px] p-[25px] rounded-[20px] border-1 border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-            >
-              <!-- Umur -->
-              <div class="flex flex-col w-full h-fit gap-[5px]">
-                <label for="umur" class="font-medium text-[16px]">Umur</label>
-                <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
-                >
-                  <input
-                    id="umur"
-                    type="number"
-                    min="1"
-                    max="40"
-                    step="1"
-                    placeholder="Contoh: 6"
-                    class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
-                  />
-                  <span class="font-normal text-[16px]">bulan</span>
-                </div>
-              </div>
+          </div>
 
-              <!-- Berat badan -->
-              <div class="flex flex-col w-full h-fit gap-[5px]">
-                <label for="berat" class="font-medium text-[16px]"
-                  >Berat badan</label
-                >
-                <div
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
-                >
-                  <input
-                    id="berat"
-                    type="text"
-                    inputmode="decimal"
-                    min="0.1"
-                    max="100"
-                    placeholder="Contoh: 35,5"
-                    class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
-                  />
-                  <span class="font-normal text-[16px]">kg</span>
-                </div>
+          <!-- Input form -->
+          <div
+            class="flex flex-col max-w-[500px] w-full h-fit items-center justify-center gap-[25px] p-[25px] bg-white rounded-b-[20px] border-2 border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          >
+            <!-- Umur -->
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="umur" class="font-medium text-[16px]">Umur</label>
+              <div
+                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
+              >
+                <input
+                  id="umur"
+                  type="number"
+                  min="1"
+                  max="40"
+                  step="1"
+                  placeholder="Contoh: 6"
+                  class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
+                />
+                <span class="font-normal text-[16px]">bulan</span>
               </div>
+            </div>
 
-              <!-- Jenis -->
-              <div class="flex flex-col w-full h-fit gap-[5px]">
-                <label for="jenis" class="font-medium text-[16px]">Jenis</label>
-                <div
-                  class="relative flex w-full h-fit flex-col overflow-hidden rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
-                  data-dropdown
+            <!-- Berat badan -->
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="berat" class="font-medium text-[16px]"
+                >Berat badan</label
+              >
+              <div
+                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
+              >
+                <input
+                  id="berat"
+                  type="text"
+                  inputmode="decimal"
+                  min="0.1"
+                  max="100"
+                  placeholder="Contoh: 35,5"
+                  class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
+                />
+                <span class="font-normal text-[16px]">kg</span>
+              </div>
+            </div>
+
+            <!-- Jenis -->
+            <div class="flex flex-col w-full h-fit gap-[5px]">
+              <label for="jenis" class="font-medium text-[16px]">Jenis</label>
+              <div
+                class="relative flex w-full h-fit flex-col overflow-hidden rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
+                data-dropdown
+              >
+                <input type="hidden" id="jenis" value="" />
+                <button
+                  type="button"
+                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] cursor-pointer outline-none"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  data-dropdown-trigger
                 >
-                  <input type="hidden" id="jenis" value="" />
+                  <span
+                    class="font-normal text-[16px] text-black/50"
+                    data-dropdown-label
+                    >Jenis Kambing</span
+                  >
+                  <iconify-icon
+                    icon="lucide:chevron-down"
+                    class="text-[24px] text-black/50"
+                    aria-hidden="true"
+                    data-dropdown-icon
+                  ></iconify-icon>
+                </button>
+                <div
+                  class="hidden w-full overflow-hidden bg-white border-t border-black/25"
+                  role="listbox"
+                  data-dropdown-menu
+                >
                   <button
                     type="button"
-                    class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] cursor-pointer outline-none"
-                    aria-haspopup="listbox"
-                    aria-expanded="false"
-                    data-dropdown-trigger
+                    class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
+                    role="option"
+                    data-value="PE"
                   >
-                    <span
-                      class="font-normal text-[16px] text-black/50"
-                      data-dropdown-label
-                      >Jenis Kambing</span
-                    >
-                    <iconify-icon
-                      icon="lucide:chevron-down"
-                      class="text-[24px] text-black/50"
-                      aria-hidden="true"
-                      data-dropdown-icon
-                    ></iconify-icon>
+                    PE
                   </button>
-                  <div
-                    class="hidden w-full overflow-hidden bg-white border-t border-black/25"
-                    role="listbox"
-                    data-dropdown-menu
+                  <button
+                    type="button"
+                    class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
+                    role="option"
+                    data-value="Boerawa"
                   >
-                    <button
-                      type="button"
-                      class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
-                      role="option"
-                      data-value="PE"
-                    >
-                      PE
-                    </button>
-                    <button
-                      type="button"
-                      class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
-                      role="option"
-                      data-value="Boerawa"
-                    >
-                      Boerawa
-                    </button>
-                    <button
-                      type="button"
-                      class="flex w-full h-[49px] items-center px-[15px] text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
-                      role="option"
-                      data-value="Jawa Randu"
-                    >
-                      Jawa Randu
-                    </button>
-                  </div>
+                    Boerawa
+                  </button>
+                  <button
+                    type="button"
+                    class="flex w-full h-[49px] items-center px-[15px] text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
+                    role="option"
+                    data-value="Jawa Randu"
+                  >
+                    Jawa Randu
+                  </button>
                 </div>
               </div>
-
-              <!-- Hitung -->
-              <button
-                type="button"
-                id="tombol-hitung"
-                class="flex w-full min-w-[150px] h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
-              >
-                <iconify-icon
-                  icon="lucide:calculator"
-                  class="text-[24px] text-app-on-primary"
-                ></iconify-icon>
-
-                <span class="font-medium text-[16px] text-app-on-primary"
-                  >Hitung</span
-                >
-              </button>
             </div>
+
+            <!-- Hitung -->
+            <button
+              type="button"
+              id="tombol-hitung"
+              class="flex w-full min-w-[150px] h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
+            >
+              <iconify-icon
+                icon="lucide:calculator"
+                class="text-[24px] text-app-on-primary"
+              ></iconify-icon>
+
+              <span class="font-medium text-[16px] text-app-on-primary"
+                >Hitung</span
+              >
+            </button>
           </div>
-        </section>
+        </div>
+      </section>
+
+      <!-- Section lengkap (isi sendiri) -->
+      <section
+        id="section-lengkap"
+        class="flex flex-col w-full h-fit items-center justify-center gap-[20px] p-[20px]"
+      >
+        <!-- Tentang Aplikasi -->
+        <div class="flex flex-col w-full h-fit items-start gap-[5px] p-[10px]">
+          <!-- isi sendiri -->
+          <p>WIP</p>
+        </div>
+
+        <!-- Cara Kerja -->
+        <div class="flex flex-col w-full h-fit items-start gap-[5px] p-[10px]">
+          <!-- isi sendiri -->
+          <p>WIP</p>
+        </div>
+
+        <!-- Metode Perhitungan -->
+        <div class="flex flex-col w-full h-fit items-start gap-[5px] p-[10px]">
+          <!-- isi sendiri -->
+          <p>WIP</p>
+        </div>
+
+        <!-- Dokumentasi Observasi -->
+        <div class="flex flex-col w-full h-fit items-start gap-[5px] p-[10px]">
+          <!-- isi sendiri -->
+          <p>WIP</p>
+        </div>
+
+        <!-- Kembali ke atas -->
+        <div class="flex w-full h-fit items-center justify-center p-[10px]">
+          <!-- isi sendiri -->
+          <p>WIP</p>
+        </div>
       </section>
     </main>
 
@@ -186,6 +263,14 @@
               link.setAttribute("aria-current", "page");
             }
           });
+        });
+
+      document
+        .getElementById("tombol-selengkapnya")
+        ?.addEventListener("click", () => {
+          document
+            .getElementById("section-lengkap")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
     </script>
     <script src="script.js"></script>
