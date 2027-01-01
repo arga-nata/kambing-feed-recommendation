@@ -405,7 +405,7 @@
               class="flex w-fit min-w-[150px] h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
             >
               <iconify-icon
-                icon="hugeicons:calculate"
+                icon="lucide:calculator"
                 class="text-[24px] text-white"
                 aria-hidden="true"
               ></iconify-icon>
@@ -1012,7 +1012,7 @@
 
           document.querySelectorAll("[data-nav]").forEach((link) => {
             const aktif =
-              (link.dataset.nav === "app" &&
+              (link.dataset.nav === "home" &&
                 ["index.html", "hitung.html"].includes(halaman)) ||
               (link.dataset.nav === "history" && halaman === "history.html") ||
               (link.dataset.nav === "about" && halaman === "about.html");

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Lorem Ipsum</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dist/output.css" />
+
+    <script
+      type="module"
+      src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"
+    ></script>
+  </head>
+
+  <body class="min-w-[1000px]">
+    <main
+      class="flex flex-col w-full h-fit items-center justify-center bg-white"
+    >
+      <!-- Navbar -->
+      <div id="navbar"></div>
+
+      <!-- Frame 41 -->
+      <section
+        class="flex flex-col w-full h-fit items-center p-[20px] gap-[20px]"
+      >
+        <!-- Back button -->
+        <div class="flex w-full h-fit items-center p-[10px_0] gap-[10px]">
+          <a
+            href="index.html"
+            class="flex w-full max-w-[200px] h-fit items-center gap-[10px] rounded-[10px]"
+          >
+            <iconify-icon
+              icon="lucide:arrow-left-to-line"
+              class="text-[24px] text-black"
+              aria-hidden="true"
+            ></iconify-icon>
+            <span class="font-medium text-[16px] text-app-text">Kembali</span>
+          </a>
+        </div>
+
+        <!-- Judul -->
+        <header
+          class="flex flex-col w-full h-fit items-start p-[10px_0] gap-[5px]"
+        >
+          <h1 class="font-semibold text-[24px] text-app-text">
+            Kebutuhan Pakan Ideal
+          </h1>
+          <p class="font-normal text-[16px]">Lorem ipsum</p>
+        </header>
+
+        <!-- Line 1 -->
+        <hr class="w-full h-px border-0 bg-black/25" />
+
+        <!-- Frame 49 -->
+        <section
+          class="flex flex-col w-full h-fit items-center p-[20px] gap-[20px]"
+        >
+          <!-- List -->
+          <article
+            class="flex w-full h-fit items-center p-[10px] gap-[20px] bg-[#F4F5F7] border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] rounded-[20px]"
+          >
+            <div class="flex flex-1 h-[80px] items-center gap-[10px]">
+              <img
+                src="assets/goat.webp"
+                alt="Jawa Randu"
+                class="w-[80px] h-[80px] rounded-full object-cover"
+              />
+              <div class="flex flex-1 flex-col items-start gap-[5px]">
+                <h2 class="font-medium text-[20px]">
+                  Jawa Randu · 6 bulan · 40 kg
+                </h2>
+                <div class="flex flex-row items-center gap-[15px]">
+                  <p class="font-normal text-[14px]">Silase ≈ 4 kg/hari</p>
+                  <p class="font-normal text-[14px]">Konsentrat ≈ 4 kg/hari</p>
+                  <p class="font-normal text-[14px]">
+                    Hijauan Segar ≈ 4 kg/hari
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="flex w-fit h-fit items-center justify-end p-[10px_0] gap-[20px]"
+            >
+              <button
+                type="button"
+                class="flex w-[56px] min-w-[50px] h-[56px] items-center justify-center p-[15px] gap-[10px] rounded-[20px] border border-dashed border-app-primary drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <iconify-icon
+                  icon="lucide:trash"
+                  class="text-[24px] text-app-text"
+                  aria-hidden="true"
+                ></iconify-icon>
+              </button>
+
+              <button
+                type="button"
+                class="flex w-[150px] min-w-[150px] h-[54px] items-center justify-center p-[15px] gap-[10px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <iconify-icon
+                  icon="lucide:external-link"
+                  class="text-[24px] text-white"
+                  aria-hidden="true"
+                ></iconify-icon>
+                <span class="font-medium text-[16px] text-white">Buka</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script>
+      fetch("partials/navbar.html")
+        .then((response) => response.text())
+        .then((navbar) => {
+          document.getElementById("navbar").outerHTML = navbar;
+
+          const halaman =
+            window.location.pathname.split("/").pop() || "index.html";
+
+          document.querySelectorAll("[data-nav]").forEach((link) => {
+            const aktif =
+              (link.dataset.nav === "home" && halaman === "index.html") ||
+              (link.dataset.nav === "history" && halaman === "history.html") ||
+              (link.dataset.nav === "about" && halaman === "about.html");
+
+            if (aktif) {
+              link.setAttribute("aria-current", "page");
+            }
+          });
+        });
+    </script>
+  </body>
+</html>
