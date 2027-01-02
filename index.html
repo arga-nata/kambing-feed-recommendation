@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Lorem Ipsum</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,222 +27,401 @@
       <!-- Navbar -->
       <div id="navbar"></div>
 
-      <!-- Section Utama -->
+      <!-- Hero -->
       <section
-        class="relative flex w-full min-h-[calc(100vh-72px)] items-center justify-center gap-[20px] p-[20px] bg-cover bg-center bg-[image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('assets/background.jpg')]"
+        class="relative flex flex-col w-full min-h-[calc(100vh-72px)] h-fit items-start justify-center p-[20px] gap-[20px] bg-cover bg-center bg-[image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('assets/background.jpg')]"
       >
-        <!-- Teks di Kirinya Index (WIP)  -->
+        <!-- Frame Judul Aplikasi -->
         <div
-          class="flex flex-1 h-full flex-col items-start justify-center gap-[20px] p-[10px]"
+          class="flex flex-col w-fit h-fit items-start justify-center p-[20px] gap-[20px]"
         >
-          <!-- Lorem Ipsum Dolor Sit Amet -->
-          <div class="flex flex-col w-fit h-fit items-start">
-            <h1
-              class="font-semibold text-[32px] text-white text-center drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-            >
+          <!-- Frame Tulisan -->
+          <div class="flex flex-col w-fit h-fit items-start justify-center">
+            <h1 class="font-semibold text-[32px] text-white">
               Lorem Ipsum Dolor Sit Amet
             </h1>
-
-            <!-- "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet,
-              consectetur, adipisci velit..." -->
-            <p
-              class="font-normal text-[16px] text-white text-start drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-            >
-              "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet,
-              consectetur, adipisci velit..."
+            <p class="font-normal text-[16px] text-white">
+              Neque porro quisquam est qui dolorem ipsum quia dolor sit amet.
             </p>
           </div>
 
-          <!-- Tombol Lihat selengkapnya -->
+          <!-- Button Lihat selengkapnya -->
           <button
             type="button"
             id="tombol-selengkapnya"
-            class="flex w-fit min-w-[150px] h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
+            class="flex w-fit min-w-[150px] h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary border border-black/25 drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
           >
             <iconify-icon
               icon="lucide:arrow-big-down-dash"
               class="text-[24px] text-white"
               aria-hidden="true"
             ></iconify-icon>
-            <span class="font-medium text-[16px] text-white">
-              Lorem Ipsum
-            </span>
-          </button>
-        </div>
-
-        <!-- Frame Input Form -->
-        <div
-          class="flex flex-col w-full h-fit max-w-[500px] shrink-0 items-center"
-        >
-          <!-- Foto Kambing -->
-          <div
-            class="flex w-full h-fit items-center justify-center rounded-t-[20px] bg-black/25"
-          >
-            <img
-              id="gambar-kambing"
-              src="assets/goat.webp"
-              alt="Ilustrasi kambing"
-              class="w-[250px] h-[200px] object-cover"
-            />
-          </div>
-
-          <!-- Input form -->
-          <div
-            class="flex flex-col max-w-[500px] w-full h-fit items-center justify-center gap-[25px] p-[25px] bg-white rounded-b-[20px] border-2 border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
-          >
-            <!-- Umur -->
-            <div class="flex flex-col w-full h-fit gap-[5px]">
-              <label for="umur" class="font-medium text-[16px]">Umur</label>
-              <div
-                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
-              >
-                <input
-                  id="umur"
-                  type="number"
-                  min="1"
-                  max="40"
-                  step="1"
-                  placeholder="Contoh: 6"
-                  class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
-                />
-                <span class="font-normal text-[16px]">bulan</span>
-              </div>
-            </div>
-
-            <!-- Berat badan -->
-            <div class="flex flex-col w-full h-fit gap-[5px]">
-              <label for="berat" class="font-medium text-[16px]"
-                >Berat badan</label
-              >
-              <div
-                class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
-              >
-                <input
-                  id="berat"
-                  type="text"
-                  inputmode="decimal"
-                  min="0.1"
-                  max="100"
-                  placeholder="Contoh: 35,5"
-                  class="flex-1 font-normal text-[16px] text-black placeholder:text-black/50 outline-none"
-                />
-                <span class="font-normal text-[16px]">kg</span>
-              </div>
-            </div>
-
-            <!-- Jenis -->
-            <div class="flex flex-col w-full h-fit gap-[5px]">
-              <label for="jenis" class="font-medium text-[16px]">Jenis</label>
-              <div
-                class="relative flex w-full h-fit flex-col overflow-hidden rounded-[20px] bg-white border border-black/25 shadow-[0_4px_4px_rgba(0,0,0,0.25)] focus-within:outline focus-within:outline-2 focus-within:outline-black/50"
-                data-dropdown
-              >
-                <input type="hidden" id="jenis" value="" />
-                <button
-                  type="button"
-                  class="flex w-full h-fit items-center justify-between p-[15px] rounded-[20px] cursor-pointer outline-none"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                  data-dropdown-trigger
-                >
-                  <span
-                    class="font-normal text-[16px] text-black/50"
-                    data-dropdown-label
-                    >Jenis Kambing</span
-                  >
-                  <iconify-icon
-                    icon="lucide:chevron-down"
-                    class="text-[24px] text-black/50"
-                    aria-hidden="true"
-                    data-dropdown-icon
-                  ></iconify-icon>
-                </button>
-                <div
-                  class="hidden w-full overflow-hidden bg-white border-t border-black/25"
-                  role="listbox"
-                  data-dropdown-menu
-                >
-                  <button
-                    type="button"
-                    class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
-                    role="option"
-                    data-value="PE"
-                  >
-                    PE
-                  </button>
-                  <button
-                    type="button"
-                    class="flex w-full h-[50px] items-center px-[15px] border-b border-black/25 text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
-                    role="option"
-                    data-value="Boerawa"
-                  >
-                    Boerawa
-                  </button>
-                  <button
-                    type="button"
-                    class="flex w-full h-[49px] items-center px-[15px] text-left font-normal text-[16px] text-black hover:bg-black/5 cursor-pointer"
-                    role="option"
-                    data-value="Jawa Randu"
-                  >
-                    Jawa Randu
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Hitung -->
-            <button
-              type="button"
-              id="tombol-hitung"
-              class="flex w-full min-w-[150px] h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary shadow-[0_4px_4px_rgba(0,0,0,0.25)] cursor-pointer"
+            <span class="font-medium text-[16px] text-white"
+              >Lihat selengkapnya</span
             >
-              <iconify-icon
-                icon="lucide:calculator"
-                class="text-[24px] text-app-on-primary"
-              ></iconify-icon>
-
-              <span class="font-medium text-[16px] text-app-on-primary"
-                >Hitung</span
-              >
-            </button>
-          </div>
+          </button>
         </div>
       </section>
 
-      <!-- Section lengkap (isi sendiri) -->
+      <!-- Landing page -->
       <section
         id="section-lengkap"
-        class="flex flex-col w-full h-fit items-center justify-center gap-[20px] p-[20px]"
+        class="flex flex-col w-full h-fit items-center justify-center py-[40px] gap-[40px] bg-app-surface"
       >
-        <!-- Tentang Aplikasi -->
-        <div class="flex flex-col w-full h-fit items-start gap-[5px] p-[10px]">
-          <!-- isi sendiri -->
-          <p>WIP</p>
-        </div>
-
         <!-- Cara Kerja -->
-        <div class="flex flex-col w-full h-fit items-start gap-[5px] p-[10px]">
-          <!-- isi sendiri -->
-          <p>WIP</p>
-        </div>
+        <section
+          class="flex flex-col w-fit max-w-[1000px] items-start justify-center p-[20px] gap-[20px]"
+        >
+          <div
+            class="flex flex-col w-fit h-fit items-start justify-center gap-[5px]"
+          >
+            <h2 class="font-semibold text-[32px] text-app-primary">
+              Cara Kerja Aplikasi
+            </h2>
+            <p class="font-normal text-[16px]">
+              Neque porro quisquam est qui dolorem ipsum quia dolor sit amet.
+            </p>
+          </div>
 
-        <!-- Metode Perhitungan -->
-        <div class="flex flex-col w-full h-fit items-start gap-[5px] p-[10px]">
-          <!-- isi sendiri -->
-          <p>WIP</p>
-        </div>
+          <!-- Garis -->
+          <hr class="w-full h-px border-0 bg-black/25" />
+
+          <div class="flex w-full h-fit items-center justify-center">
+            <!-- Foto Cara Kerja -->
+            <img
+              src="assets/mascot/cara-kerja-kambing.webp"
+              alt="Maskot cara kerja aplikasi"
+              class="w-[300px] h-[300px]"
+            />
+            <div
+              class="flex w-full h-fit items-center justify-between gap-[20px] p-[10px]"
+            >
+              <article
+                class="border flex flex-col w-full max-w-[300px] h-fit items-start gap-[5px] p-[20px] rounded-[20px] bg-app-surface border-black/25 drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <span class="font-semibold text-[32px] text-app-primary"
+                  >01</span
+                >
+                <h3 class="font-semibold text-[16px]">Lorem Ipsum</h3>
+                <p class="font-normal text-[16px]">
+                  Umur, berat badan, dan jenis kambing.
+                </p>
+              </article>
+
+              <article
+                class="border flex flex-col w-full max-w-[300px] h-fit items-start gap-[5px] p-[20px] rounded-[20px] bg-app-surface border-black/25 drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <span class="font-semibold text-[32px] text-app-primary"
+                  >02</span
+                >
+                <h3 class="font-semibold text-[16px]">Lorem Ipsum</h3>
+                <p class="font-normal text-[16px]">
+                  Hasil muncul sebagai dosis pakan harian.
+                </p>
+              </article>
+              <article
+                class="border flex flex-col w-full max-w-[300px] h-fit items-start gap-[5px] p-[20px] rounded-[20px] bg-app-surface border-black/25 drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+              >
+                <span class="font-semibold text-[32px] text-app-primary"
+                  >03</span
+                >
+                <h3 class="font-semibold text-[16px]">Lorem Ipsum</h3>
+                <p class="font-normal text-[16px]">
+                  Buka panel konversi untuk menghitung antar jenis pakan.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
 
         <!-- Dokumentasi Observasi -->
-        <div class="flex flex-col w-full h-fit items-start gap-[5px] p-[10px]">
-          <!-- isi sendiri -->
-          <p>WIP</p>
-        </div>
+        <section
+          class="flex flex-col w-full max-w-[1000px] h-fit items-start justify-center p-[20px] gap-[20px]"
+        >
+          <div
+            class="flex flex-col w-full h-fit items-start justify-center gap-[5px]"
+          >
+            <h2 class="font-semibold text-[32px] text-app-primary">
+              Dokumentasi Observasi
+            </h2>
+            <p class="font-normal text-[16px]">
+              Neque porro quisquam est qui dolorem ipsum quia dolor sit amet.
+            </p>
+          </div>
 
-        <!-- Kembali ke atas -->
-        <div class="flex w-full h-fit items-center justify-center p-[10px]">
-          <!-- isi sendiri -->
-          <p>WIP</p>
-        </div>
+          <!-- Garis -->
+          <hr class="w-full h-px border-0 bg-black/25" />
+
+          <div class="flex items-center justify-center gap-[20px]">
+            <!-- Foto Dokumentasi -->
+            <div
+              class="flex w-full h-fit flex-wrap items-center justify-center gap-[10px]"
+            >
+              <img
+                src="assets/dokumentasi.JPG"
+                alt="Dokumentasi observasi 1"
+                class="w-[300px] h-fit"
+              />
+              <img
+                src="assets/dokumentasi.JPG"
+                alt="Dokumentasi observasi 1"
+                class="w-[300px] h-fit"
+              />
+              <img
+                src="assets/dokumentasi.JPG"
+                alt="Dokumentasi observasi 1"
+                class="w-[300px] h-fit"
+              />
+              <img
+                src="assets/dokumentasi.JPG"
+                alt="Dokumentasi observasi 1"
+                class="w-[300px] h-fit"
+              />
+            </div>
+            <!-- Kambing Camera -->
+            <img
+              src="assets/mascot/kambing-camera.webp"
+              alt="Maskot dokumentasi observasi"
+              class="w-[300px] h-[300px]"
+            />
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section
+          class="flex flex-col w-full max-w-[1000px] h-fit items-start justify-center p-[20px] gap-[20px]"
+        >
+          <div class="flex w-full items-center justify-between gap-[10px]">
+            <div
+              class="flex flex-col w-fit h-fit items-start justify-center gap-[5px]"
+            >
+              <h2 class="font-semibold text-[32px] text-app-primary">
+                Frequently Asked Questions
+              </h2>
+              <p class="font-normal text-[16px]">
+                Neque porro quisquam est qui dolorem ipsum quia dolor sit amet.
+              </p>
+            </div>
+          </div>
+
+          <!-- Garis -->
+          <hr class="w-full h-px border-0 bg-black/25" />
+
+          <div class="flex items-center justify-center">
+            <img
+              src="assets/mascot/kambing-faq.webp"
+              alt="Maskot FAQ"
+              class="w-[300px] h-[300px]"
+            />
+
+            <div
+              class="flex flex-col w-full h-fit items-start justify-center p-[20px] gap-[20px]"
+            >
+              <!-- Berapa kali kambing diberi pakan dalam sehari? -->
+              <div
+                class="flex w-full h-fit items-center justify-between"
+                data-faq
+              >
+                <div
+                  class="flex flex-col flex-1 max-w-[500px] h-fit items-start justify-center gap-[5px]"
+                >
+                  <h3
+                    data-faq-tanya
+                    class="font-medium text-[16px] w-full max-w-[500px]"
+                  >
+                    Berapa kali kambing diberi pakan dalam sehari?
+                  </h3>
+                  <p
+                    data-faq-jawab
+                    class="font-normal text-[16px] w-full max-w-[500px]"
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Vestibulum commodo purus eu tempor sollicitudin. Cras et
+                    neque orci. Suspendisse potenti. Sed tincidunt, leo sed
+                    pharetra vestibulum, lacus purus convallis lorem, sit amet
+                    sagittis enim mauris in velit. Integer dignissim dictum erat
+                    sed mattis. Praesent at bibendum elit. Vivamus in augue.
+                  </p>
+                </div>
+                <iconify-icon
+                  icon="lucide:chevron-up"
+                  aria-hidden="true"
+                  data-faq-ikon
+                  class="w-[24px] h-[24px]"
+                ></iconify-icon>
+              </div>
+
+              <!-- Garis -->
+              <hr class="w-full h-px border-0 bg-black/25" />
+
+              <!-- Kenapa kambing perlu tiga jenis pakan (silase, konsentrat, hijauan)? -->
+              <div class="flex w-full h-fit items-center gap-[20px]" data-faq>
+                <div
+                  class="flex flex-col flex-1 max-w-[500px] h-fit items-start justify-center gap-[5px]"
+                >
+                  <h3
+                    data-faq-tanya
+                    class="font-medium text-[16px] max-w-[500px]"
+                  >
+                    Kenapa kambing perlu tiga jenis pakan (silase, konsentrat,
+                    hijauan)?
+                  </h3>
+                  <p
+                    data-faq-jawab
+                    hidden
+                    class="font-normal text-[16px] max-w-[500px]"
+                  >
+                    Neque porro quisquam est qui dolorem ipsum quia dolor sit
+                    amet.
+                  </p>
+                </div>
+                <iconify-icon
+                  icon="lucide:chevron-down"
+                  aria-hidden="true"
+                  data-faq-ikon
+                  class="w-[24px] h-[24px]"
+                ></iconify-icon>
+              </div>
+
+              <!-- Garis -->
+              <hr class="w-full h-px border-0 bg-black/25" />
+
+              <!-- Apa bedanya silase dengan hijauan segar? -->
+              <div class="flex w-full h-fit items-center gap-[20px]" data-faq>
+                <div
+                  class="flex flex-col flex-1 max-w-[500px] h-fit items-start justify-center gap-[5px]"
+                >
+                  <h3
+                    data-faq-tanya
+                    class="font-medium text-[16px] max-w-[500px]"
+                  >
+                    Apa bedanya silase dengan hijauan segar?
+                  </h3>
+                  <p
+                    data-faq-jawab
+                    hidden
+                    class="font-normal text-[16px] max-w-[500px]"
+                  >
+                    Neque porro quisquam est qui dolorem ipsum quia dolor sit
+                    amet.
+                  </p>
+                </div>
+                <iconify-icon
+                  icon="lucide:chevron-down"
+                  aria-hidden="true"
+                  data-faq-ikon
+                  class="w-[24px] h-[24px]"
+                ></iconify-icon>
+              </div>
+
+              <!-- Garis -->
+              <hr class="w-full h-px border-0 bg-black/25" />
+
+              <!--  Bagaimana peternak tahu takaran pakan sudah pas? -->
+              <div class="flex w-full h-fit items-center gap-[20px]" data-faq>
+                <div
+                  class="flex flex-col flex-1 max-w-[500px] h-fit items-start justify-center gap-[5px]"
+                >
+                  <h3
+                    data-faq-tanya
+                    class="font-medium text-[16px] max-w-[500px]"
+                  >
+                    Bagaimana peternak tahu takaran pakan sudah pas?
+                  </h3>
+                  <p
+                    data-faq-jawab
+                    hidden
+                    class="font-normal text-[16px] max-w-[500px]"
+                  >
+                    Neque porro quisquam est qui dolorem ipsum quia dolor sit
+                    amet.
+                  </p>
+                </div>
+                <iconify-icon
+                  icon="lucide:chevron-down"
+                  aria-hidden="true"
+                  data-faq-ikon
+                  class="w-[24px] h-[24px]"
+                ></iconify-icon>
+              </div>
+
+              <!-- Garis -->
+              <hr class="w-full h-px border-0 bg-black/25" />
+
+              <!-- Apa yang terjadi kalau pakan berlebih atau kurang? -->
+              <div class="flex w-full h-fit items-center gap-[20px]" data-faq>
+                <div
+                  class="flex flex-col flex-1 max-w-[500px] h-fit items-start justify-center gap-[5px]"
+                >
+                  <h3
+                    data-faq-tanya
+                    class="font-medium text-[16px] max-w-[500px]"
+                  >
+                    Apa yang terjadi kalau pakan berlebih atau kurang?
+                  </h3>
+                  <p
+                    data-faq-jawab
+                    hidden
+                    class="font-normal text-[16px] max-w-[500px]"
+                  >
+                    Neque porro quisquam est qui dolorem ipsum quia dolor sit
+                    amet.
+                  </p>
+                </div>
+                <iconify-icon
+                  icon="lucide:chevron-down"
+                  aria-hidden="true"
+                  data-faq-ikon
+                  class="w-[24px] h-[24px]"
+                ></iconify-icon>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Penutup -->
+        <section
+          class="flex flex-col w-full max-w-[1000px] items-start justify-center p-[20px] gap-[20px]"
+        >
+          <div
+            class="flex flex-col w-fit h-fit items-start justify-center gap-[5px]"
+          >
+            <h2 class="font-semibold text-[32px] text-app-primary">
+              Siap menghitung kebutuhan pakan kambing?
+            </h2>
+            <p class="font-normal text-[16px]">
+              Masukkan umur, berat, dan jenis kambing untuk melihat rekomendasi
+              pakan harian.
+            </p>
+          </div>
+
+          <!-- Garis -->
+          <hr class="w-full h-px border-0 bg-black/25" />
+
+          <!-- Button Hitung Sekarang -->
+          <a
+            href="app.html"
+            class="flex w-fit h-fit items-center justify-center gap-[10px] p-[15px] rounded-[20px] bg-app-primary drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          >
+            <iconify-icon
+              icon="lucide:external-link"
+              aria-hidden="true"
+              class="text-[24px] text-white"
+            ></iconify-icon>
+            <span class="font-medium text-[16px] text-white"
+              >Hitung Sekarang</span
+            >
+          </a>
+
+          <!-- Mascot Hitungan -->
+          <div class="flex w-full h-fit items-center justify-end">
+            <img
+              src="assets/mascot/siap-menghitung-kambing.webp"
+              alt="Maskot siap menghitung"
+              class="w-[300px] h-[300px]"
+            />
+          </div>
+        </section>
       </section>
     </main>
 
@@ -254,8 +434,9 @@
 
           document.querySelectorAll("[data-nav]").forEach((link) => {
             const aktif =
-              (link.dataset.nav === "home" &&
-                ["index.html", "hitung.html"].includes(halaman)) ||
+              (link.dataset.nav === "home" && halaman === "index.html") ||
+              (link.dataset.nav === "app" &&
+                ["app.html", "hitung.html"].includes(halaman)) ||
               (link.dataset.nav === "history" && halaman === "history.html") ||
               (link.dataset.nav === "about" && halaman === "about.html");
 
@@ -272,7 +453,19 @@
             .getElementById("section-lengkap")
             ?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
+
+      document.querySelectorAll("[data-faq]").forEach((item) => {
+        item.addEventListener("click", () => {
+          const jawab = item.querySelector("[data-faq-jawab]");
+          const ikon = item.querySelector("[data-faq-ikon]");
+          const tertutup = jawab.hidden;
+          jawab.hidden = !tertutup;
+          ikon.setAttribute(
+            "icon",
+            tertutup ? "lucide:chevron-up" : "lucide:chevron-down",
+          );
+        });
+      });
     </script>
-    <script src="script.js"></script>
   </body>
 </html>

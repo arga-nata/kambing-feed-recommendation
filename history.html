@@ -34,7 +34,7 @@
         <!-- Back button -->
         <div class="flex w-full h-fit items-center p-[10px_0] gap-[10px]">
           <a
-            href="index.html"
+            href="home.html"
             class="flex w-full max-w-[200px] h-fit items-center gap-[10px] rounded-[10px]"
           >
             <iconify-icon
@@ -124,11 +124,13 @@
           document.getElementById("navbar").outerHTML = navbar;
 
           const halaman =
-            window.location.pathname.split("/").pop() || "index.html";
+            window.location.pathname.split("/").pop() || "home.html";
 
           document.querySelectorAll("[data-nav]").forEach((link) => {
             const aktif =
-              (link.dataset.nav === "home" && halaman === "index.html") ||
+              (link.dataset.nav === "home" && halaman === "home.html") ||
+              (link.dataset.nav === "app" &&
+                ["app.html", "hitung.html"].includes(halaman)) ||
               (link.dataset.nav === "history" && halaman === "history.html") ||
               (link.dataset.nav === "about" && halaman === "about.html");
 
