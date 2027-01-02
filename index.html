@@ -66,11 +66,11 @@
       <!-- Landing page -->
       <section
         id="section-lengkap"
-        class="flex flex-col w-full h-fit items-center justify-center py-[40px] gap-[40px] bg-app-surface"
+        class="flex flex-col w-full h-fit items-center justify-center py-[40px] gap-[40px] bg-app-surface reveal"
       >
         <!-- Cara Kerja -->
         <section
-          class="flex flex-col w-fit max-w-[1000px] items-start justify-center p-[20px] gap-[20px]"
+          class="flex flex-col w-fit max-w-[1000px] items-start justify-center p-[20px] gap-[20px] reveal"
         >
           <div
             class="flex flex-col w-fit h-fit items-start justify-center gap-[5px]"
@@ -136,7 +136,7 @@
 
         <!-- Dokumentasi Observasi -->
         <section
-          class="flex flex-col w-full max-w-[1000px] h-fit items-start justify-center p-[20px] gap-[20px]"
+          class="flex flex-col w-full max-w-[1000px] h-fit items-start justify-center p-[20px] gap-[20px] reveal"
         >
           <div
             class="flex flex-col w-full h-fit items-start justify-center gap-[5px]"
@@ -189,7 +189,7 @@
 
         <!-- FAQ -->
         <section
-          class="flex flex-col w-full max-w-[1000px] h-fit items-start justify-center p-[20px] gap-[20px]"
+          class="flex flex-col w-full max-w-[1000px] h-fit items-start justify-center p-[20px] gap-[20px] reveal"
         >
           <div class="flex w-full items-center justify-between gap-[10px]">
             <div
@@ -231,20 +231,23 @@
                   >
                     Berapa kali kambing diberi pakan dalam sehari?
                   </h3>
-                  <p
+                  <div
                     data-faq-jawab
-                    class="font-normal text-[16px] w-full max-w-[500px]"
+                    class="faq-jawab font-normal text-[16px] w-full max-w-[500px]"
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Vestibulum commodo purus eu tempor sollicitudin. Cras et
-                    neque orci. Suspendisse potenti. Sed tincidunt, leo sed
-                    pharetra vestibulum, lacus purus convallis lorem, sit amet
-                    sagittis enim mauris in velit. Integer dignissim dictum erat
-                    sed mattis. Praesent at bibendum elit. Vivamus in augue.
-                  </p>
+                    <p>
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      Vestibulum commodo purus eu tempor sollicitudin. Cras et
+                      neque orci. Suspendisse potenti. Sed tincidunt, leo sed
+                      pharetra vestibulum, lacus purus convallis lorem, sit amet
+                      sagittis enim mauris in velit. Integer dignissim dictum
+                      erat sed mattis. Praesent at bibendum elit. Vivamus in
+                      augue.
+                    </p>
+                  </div>
                 </div>
                 <iconify-icon
-                  icon="lucide:chevron-up"
+                  icon="lucide:chevron-down"
                   aria-hidden="true"
                   data-faq-ikon
                   class="w-[24px] h-[24px]"
@@ -266,14 +269,15 @@
                     Kenapa kambing perlu tiga jenis pakan (silase, konsentrat,
                     hijauan)?
                   </h3>
-                  <p
+                  <div
                     data-faq-jawab
-                    hidden
-                    class="font-normal text-[16px] max-w-[500px]"
+                    class="faq-jawab font-normal text-[16px] max-w-[500px]"
                   >
-                    Neque porro quisquam est qui dolorem ipsum quia dolor sit
-                    amet.
-                  </p>
+                    <p>
+                      Neque porro quisquam est qui dolorem ipsum quia dolor sit
+                      amet.
+                    </p>
+                  </div>
                 </div>
                 <iconify-icon
                   icon="lucide:chevron-down"
@@ -297,14 +301,15 @@
                   >
                     Apa bedanya silase dengan hijauan segar?
                   </h3>
-                  <p
+                  <div
                     data-faq-jawab
-                    hidden
-                    class="font-normal text-[16px] max-w-[500px]"
+                    class="faq-jawab font-normal text-[16px] max-w-[500px]"
                   >
-                    Neque porro quisquam est qui dolorem ipsum quia dolor sit
-                    amet.
-                  </p>
+                    <p>
+                      Neque porro quisquam est qui dolorem ipsum quia dolor sit
+                      amet.
+                    </p>
+                  </div>
                 </div>
                 <iconify-icon
                   icon="lucide:chevron-down"
@@ -328,14 +333,15 @@
                   >
                     Bagaimana peternak tahu takaran pakan sudah pas?
                   </h3>
-                  <p
+                  <div
                     data-faq-jawab
-                    hidden
-                    class="font-normal text-[16px] max-w-[500px]"
+                    class="faq-jawab font-normal text-[16px] max-w-[500px]"
                   >
-                    Neque porro quisquam est qui dolorem ipsum quia dolor sit
-                    amet.
-                  </p>
+                    <p>
+                      Neque porro quisquam est qui dolorem ipsum quia dolor sit
+                      amet.
+                    </p>
+                  </div>
                 </div>
                 <iconify-icon
                   icon="lucide:chevron-down"
@@ -359,14 +365,15 @@
                   >
                     Apa yang terjadi kalau pakan berlebih atau kurang?
                   </h3>
-                  <p
+                  <div
                     data-faq-jawab
-                    hidden
-                    class="font-normal text-[16px] max-w-[500px]"
+                    class="faq-jawab font-normal text-[16px] max-w-[500px]"
                   >
-                    Neque porro quisquam est qui dolorem ipsum quia dolor sit
-                    amet.
-                  </p>
+                    <p>
+                      Neque porro quisquam est qui dolorem ipsum quia dolor sit
+                      amet.
+                    </p>
+                  </div>
                 </div>
                 <iconify-icon
                   icon="lucide:chevron-down"
@@ -381,7 +388,7 @@
 
         <!-- Penutup -->
         <section
-          class="flex flex-col w-full max-w-[1000px] items-start justify-center p-[20px] gap-[20px]"
+          class="flex flex-col w-full max-w-[1000px] items-start justify-center p-[20px] gap-[20px] reveal"
         >
           <div
             class="flex flex-col w-fit h-fit items-start justify-center gap-[5px]"
@@ -454,15 +461,33 @@
             ?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
+    </script>
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("tampil");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+    <script>
       document.querySelectorAll("[data-faq]").forEach((item) => {
         item.addEventListener("click", () => {
           const jawab = item.querySelector("[data-faq-jawab]");
           const ikon = item.querySelector("[data-faq-ikon]");
-          const tertutup = jawab.hidden;
-          jawab.hidden = !tertutup;
+          const terbuka = jawab.classList.toggle("terbuka");
           ikon.setAttribute(
             "icon",
-            tertutup ? "lucide:chevron-up" : "lucide:chevron-down",
+            terbuka ? "lucide:chevron-up" : "lucide:chevron-down",
           );
         });
       });
